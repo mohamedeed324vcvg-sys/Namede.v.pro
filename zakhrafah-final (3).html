@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✦ زخرفة الأسماء ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+/* ═══════════════════════════════
+   ROOT & RESET
+═══════════════════════════════ */
+:root{
+  --g1:#FFD700;--g2:#FFA500;--g3:#FF6B00;
+  --n1:#00F5FF;--n2:#0080FF;--n3:#8000FF;
+  --bg:#03000A;--bg2:#06001A;--bg3:#0A0025;
+  --card:rgba(255,255,255,.04);
+  --bdr:rgba(255,215,0,.2);
+  --bdr2:rgba(0,245,255,.2);
+  --txt:#F0EAFF;--dim:rgba(240,234,255,.45);
+  --r:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;cursor:none;min-height:100vh}
+
+/* ═══ CURSOR ═══ */
+#cur,#cur2{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+#cur{width:10px;height:10px;background:var(--n1);box-shadow:0 0 12px var(--n1),0 0 25px rgba(0,245,255,.5);transition:transform .1s}
+#cur2{width:32px;height:32px;border:1.5px solid rgba(0,245,255,.4);transition:left .1s ease,top .1s ease,width .2s,height .2s}
+
+/* ═══ BG CANVAS ═══ */
+#bgc{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ═══ GRAIN ═══ */
+body::after{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.03}
+
+/* ═══ APP ═══ */
+#app{position:relative;z-index:2}
+
+/* ═══ PAGES ═══ */
+.page{display:none;min-height:100vh}
+.page.show{display:block;animation:pgIn .5s ease}
+@keyframes pgIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════════════════════
+   PAGE 1: SPLASH / WELCOME
+═══════════════════════════════ */
+#pg-splash{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:100vh;text-align:center;padding:40px 20px;position:relative;overflow:hidden;
+}
+.splash-logo{
+  width:110px;height:110px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;margin-bottom:30px;
+  position:relative;
+}
+.splash-logo::before{
+  content:'';position:absolute;inset:-4px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--n1),var(--g1),var(--n3),var(--g2),var(--n1));
+  animation:spinRing 4s linear infinite;z-index:-1;
+}
+.splash-logo::after{
+  content:'';position:absolute;inset:-12px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent,rgba(0,245,255,.15),transparent,rgba(255,215,0,.15),transparent);
+  animation:spinRing 8s linear infinite reverse;z-index:-2;
+}
+@keyframes spinRing{to{transform:rotate(360deg)}}
+.splash-logo-inner{
+  width:100%;height:100%;border-radius:50%;
+  background:radial-gradient(circle,var(--bg3),var(--bg));
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid rgba(255,255,255,.1);
+}
+
+.splash-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 18px;border-radius:50px;
+  background:rgba(0,245,255,.08);
+  border:1px solid rgba(0,245,255,.3);
+  color:var(--n1);font-size:.75rem;font-weight:700;
+  letter-spacing:3px;margin-bottom:22px;
+  animation:fadeIn 1s ease;
+}
+.splash-title{
+  font-family:'Amiri',serif;
+  font-size:clamp(2.8rem,7vw,5.5rem);
+  line-height:1.1;
+  background:linear-gradient(135deg,var(--g1),var(--g2),var(--n1),var(--g1));
+  background-size:300% 300%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:gradShift 5s ease infinite,fadeDown .8s ease;
+  filter:drop-shadow(0 0 30px rgba(255,215,0,.3));
+  margin-bottom:12px;
+}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.splash-sub{color:var(--dim);font-size:1rem;letter-spacing:2px;font-weight:300;margin-bottom:50px;animation:fadeIn 1.2s ease}
+
+.splash-btns{display:flex;flex-direction:column;gap:14px;width:100%;max-width:320px;animation:fadeUp 1s ease}
+.btn-main{
+  padding:16px 30px;border-radius:50px;border:none;
+  font-family:'Cairo',sans-serif;font-size:1rem;font-weight:900;
+  cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:10px;
+  position:relative;overflow:hidden;
+}
+.btn-main::before{
+  content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);
+  transition:left .5s;
+}
+.btn-main:hover::before{left:150%}
+.btn-neon{
+  background:linear-gradient(135deg,rgba(0,245,255,.15),rgba(0,128,255,.15));
+  border:1px solid var(--n1);color:var(--n1);
+  box-shadow:0 0 20px rgba(0,245,255,.2),inset 0 0 20px rgba(0,245,255,.05);
+}
+.btn-neon:hover{box-shadow:0 0 40px rgba(0,245,255,.5),inset 0 0 30px rgba(0,245,255,.1);transform:translateY(-3px)}
+.btn-gold{
+  background:linear-gradient(135deg,#8B6914,#D4AF37,#FFD700,#FFA500);
+  background-size:200% 200%;color:#03000A;
+  box-shadow:0 0 30px rgba(255,215,0,.3);
+  animation:gradShift 4s ease infinite;
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(255,215,0,.5)}
+.btn-main svg{width:20px;height:20px}
+
+.splash-stats{
+  display:flex;gap:30px;margin-top:50px;
+  animation:fadeIn 1.5s ease;
+}
+.stat{text-align:center}
+.stat-num{font-size:1.6rem;font-weight:900;background:linear-gradient(135deg,var(--g1),var(--n1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-lbl{font-size:.7rem;color:var(--dim);letter-spacing:1px}
+
+.scroll-hint{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  color:var(--dim);font-size:.75rem;display:flex;flex-direction:column;align-items:center;gap:6px;
+  animation:bob 2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+.scroll-hint-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--dim),transparent)}
+
+/* ═══════════════════════════════
+   NAV BAR
+═══════════════════════════════ */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(3,0,10,.85);
+  border-bottom:1px solid rgba(255,215,0,.1);
+  backdrop-filter:blur(20px);
+  display:none;
+}
+.nav-inner{
+  max-width:1000px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;
+}
+/* ═══ deName LOGO ═══ */
+.nav-logo{
+  cursor:pointer;display:flex;align-items:center;gap:0;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),filter .25s;
+  user-select:none;
+}
+.nav-logo:hover{transform:scale(1.06);filter:drop-shadow(0 0 10px rgba(255,215,0,.5))}
+.logo-de{
+  font-family:'Cairo',sans-serif;font-size:1.25rem;font-weight:900;
+  color:var(--n1);
+  text-shadow:0 0 14px rgba(0,245,255,.6);
+}
+.logo-name{
+  font-family:'Cairo',sans-serif;font-size:1.25rem;font-weight:900;
+  background:linear-gradient(135deg,var(--g1),var(--g2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 8px rgba(255,215,0,.5));
+}
+.splash-site-name{
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+}
+.splash-site-name .logo-de{font-size:3rem;text-shadow:0 0 30px rgba(0,245,255,.7)}
+.splash-site-name .logo-name{font-size:3rem;filter:drop-shadow(0 0 20px rgba(255,215,0,.6))}
+.nav-settings-btn svg{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.nav-settings-btn:hover svg{transform:rotate(90deg)}
+/* ═══ SETTINGS ═══ */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.setting-card{
+  background:var(--card);border:1px solid var(--bdr);border-radius:16px;
+  padding:20px 18px;position:relative;overflow:hidden;
+  transition:border-color .25s,box-shadow .25s,transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.setting-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--g1),transparent)}
+.setting-card:hover{border-color:rgba(255,215,0,.4);transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,215,0,.1)}
+.setting-card.neon::before{background:linear-gradient(90deg,transparent,var(--n1),transparent)}
+.setting-card.neon:hover{border-color:rgba(0,245,255,.4);box-shadow:0 10px 30px rgba(0,245,255,.1)}
+.setting-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:12px}
+.setting-icon.gold{background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.25)}
+.setting-icon.neon-i{background:rgba(0,245,255,.1);border:1px solid rgba(0,245,255,.2)}
+.setting-icon.rose{background:rgba(249,168,212,.1);border:1px solid rgba(249,168,212,.2)}
+.setting-icon.green{background:rgba(110,231,183,.1);border:1px solid rgba(110,231,183,.2)}
+.setting-icon.purple{background:rgba(192,132,252,.1);border:1px solid rgba(192,132,252,.2)}
+.setting-icon.orange{background:rgba(251,146,60,.1);border:1px solid rgba(251,146,60,.2)}
+.setting-label{font-size:.7rem;font-weight:700;letter-spacing:2px;color:var(--g1);margin-bottom:4px;opacity:.8}
+.setting-title{font-size:.93rem;font-weight:700;color:var(--txt);margin-bottom:3px}
+.setting-desc{font-size:.73rem;color:var(--dim);margin-bottom:14px;line-height:1.5}
+.toggle-wrap{display:flex;align-items:center;justify-content:space-between}
+.toggle{position:relative;width:48px;height:26px;cursor:pointer;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{position:absolute;inset:0;border-radius:50px;background:rgba(255,255,255,.08);border:1px solid var(--bdr);transition:background .3s,border-color .3s}
+.toggle-thumb{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--dim);transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .3s,box-shadow .3s}
+.toggle input:checked~.toggle-track{background:rgba(255,215,0,.2);border-color:var(--g1)}
+.toggle input:checked~.toggle-thumb{transform:translateX(22px);background:var(--g1);box-shadow:0 0 10px rgba(255,215,0,.6)}
+.toggle.neon input:checked~.toggle-track{background:rgba(0,245,255,.15);border-color:var(--n1)}
+.toggle.neon input:checked~.toggle-thumb{background:var(--n1);box-shadow:0 0 10px rgba(0,245,255,.6)}
+.lang-btns{display:flex;gap:8px}
+.lang-btn{flex:1;padding:9px 6px;border-radius:10px;border:1px solid var(--bdr);background:rgba(255,255,255,.03);color:var(--dim);font-family:'Cairo',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .22s cubic-bezier(.34,1.56,.64,1);display:flex;flex-direction:column;align-items:center;gap:4px}
+.lang-btn .flag{font-size:1.4rem}
+.lang-btn:hover{transform:translateY(-2px);border-color:rgba(255,215,0,.4);color:var(--g1)}
+.lang-btn.on{border-color:var(--g1);background:rgba(255,215,0,.1);color:var(--g1);box-shadow:0 4px 16px rgba(255,215,0,.2)}
+.theme-row{display:flex;gap:8px;flex-wrap:wrap}
+.theme-dot{width:36px;height:36px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .22s cubic-bezier(.34,1.56,.64,1);flex-shrink:0}
+.theme-dot:hover{transform:scale(1.25)}
+.theme-dot.on{border-color:white;transform:scale(1.15);box-shadow:0 0 14px rgba(255,255,255,.4)}
+.slider-wrap{display:flex;align-items:center;gap:10px}
+.slider-lbl{font-size:.8rem;color:var(--dim);min-width:28px;text-align:center}
+input[type=range]{flex:1;height:4px;border-radius:2px;outline:none;cursor:pointer;background:linear-gradient(to right,var(--g1) 50%,rgba(255,255,255,.12) 50%);-webkit-appearance:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--g1);cursor:pointer;box-shadow:0 0 8px rgba(255,215,0,.6);transition:transform .2s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.4)}
+.count-btns{display:flex;gap:6px}
+.count-btn{flex:1;padding:8px 4px;border-radius:9px;border:1px solid var(--bdr);background:rgba(255,255,255,.03);color:var(--dim);font-family:'Cairo',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .22s cubic-bezier(.34,1.56,.64,1);text-align:center}
+.count-btn:hover{transform:translateY(-2px);border-color:rgba(0,245,255,.4);color:var(--n1)}
+.count-btn.on{border-color:var(--n1);background:rgba(0,245,255,.1);color:var(--n1);box-shadow:0 4px 14px rgba(0,245,255,.15)}
+.about-card{background:linear-gradient(135deg,rgba(255,215,0,.06),rgba(0,245,255,.04));border:1px solid rgba(255,215,0,.2);border-radius:16px;padding:22px 20px;text-align:center;margin-top:14px;position:relative;overflow:hidden}
+.about-logo{display:flex;justify-content:center;margin-bottom:6px}
+.about-logo .logo-de{font-size:2rem}
+.about-logo .logo-name{font-size:2rem}
+.about-version{color:var(--dim);font-size:.73rem}
+.about-links{display:flex;justify-content:center;gap:16px;margin-top:14px;flex-wrap:wrap}
+.about-link{color:var(--n1);font-size:.75rem;cursor:pointer;border-bottom:1px solid rgba(0,245,255,.3);padding-bottom:2px;transition:color .2s}
+.about-link:hover{color:var(--g1)}
+.reset-btn{width:100%;padding:11px;margin-top:14px;border-radius:11px;border:1px solid rgba(248,113,113,.3);background:rgba(248,113,113,.06);color:#f87171;font-family:'Cairo',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .22s;display:flex;align-items:center;justify-content:center;gap:7px}
+.reset-btn svg{width:15px;height:15px}
+.reset-btn:hover{background:rgba(248,113,113,.12);border-color:#f87171;transform:translateY(-2px);box-shadow:0 4px 16px rgba(248,113,113,.2)}
+@media(max-width:640px){.settings-grid{grid-template-columns:1fr}}
+.nav-links{display:flex;gap:4px}
+.nav-btn{
+  padding:7px 14px;border-radius:10px;
+  border:1px solid transparent;
+  background:none;color:var(--dim);
+  font-family:'Cairo',sans-serif;font-size:.75rem;font-weight:600;
+  cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;gap:5px;
+}
+.nav-btn svg{width:14px;height:14px}
+.nav-btn:hover{color:var(--txt);border-color:rgba(255,215,0,.2)}
+.nav-btn.on{color:var(--g1);border-color:rgba(255,215,0,.4);background:rgba(255,215,0,.06)}
+
+/* ═══════════════════════════════
+   SHARED COMPONENTS
+═══════════════════════════════ */
+.wrap{max-width:1000px;margin:0 auto;padding:80px 16px 60px}
+.sec-title{
+  text-align:center;
+  font-family:'Amiri',serif;font-size:clamp(1.6rem,4vw,2.5rem);
+  background:linear-gradient(135deg,var(--g1),var(--n1));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:8px;
+}
+.sec-sub{text-align:center;color:var(--dim);font-size:.85rem;margin-bottom:35px;letter-spacing:1px}
+.divider{
+  display:flex;align-items:center;gap:12px;margin:10px auto 35px;max-width:300px;
+}
+.divider-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--g1),transparent);opacity:.4}
+.divider-dot{color:var(--g1);font-size:1rem}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--bdr);
+  border-radius:var(--r);padding:24px 20px;
+  position:relative;overflow:hidden;
+  backdrop-filter:blur(10px);
+}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--g1),transparent)}
+.card.neon-border{border-color:var(--bdr2)}
+.card.neon-border::before{background:linear-gradient(90deg,transparent,var(--n1),transparent)}
+
+.slabel{display:flex;align-items:center;gap:7px;color:var(--g1);font-size:.75rem;font-weight:700;letter-spacing:2px;margin-bottom:12px;opacity:.9}
+.slabel svg{width:13px;height:13px}
+.slabel.neon{color:var(--n1)}
+
+/* ═══ INPUT ═══ */
+.inp{
+  width:100%;padding:14px 22px;
+  font-family:'Cairo',sans-serif;font-size:1.05rem;
+  background:rgba(255,255,255,.04);
+  border:1.5px solid var(--bdr);border-radius:50px;
+  color:white;text-align:center;outline:none;transition:all .3s;
+}
+.inp:focus{border-color:var(--g1);box-shadow:0 0 0 3px rgba(255,215,0,.1),0 0 25px rgba(255,215,0,.15)}
+.inp::placeholder{color:rgba(255,255,255,.25)}
+.inp.neon:focus{border-color:var(--n1);box-shadow:0 0 0 3px rgba(0,245,255,.1),0 0 25px rgba(0,245,255,.15)}
+
+/* ═══ CHIPS ═══ */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.chip{
+  padding:6px 15px;border:1px solid var(--bdr);border-radius:50px;
+  font-family:'Cairo',sans-serif;font-size:.75rem;font-weight:600;
+  cursor:pointer;transition:all .2s;
+  background:rgba(255,255,255,.025);color:var(--dim);
+}
+.chip:hover,.chip.on{border-color:var(--g1);background:rgba(255,215,0,.1);color:var(--g1)}
+.chip.n:hover,.chip.n.on{border-color:var(--n1);background:rgba(0,245,255,.1);color:var(--n1)}
+
+/* ═══ BTN ═══ */
+.btn{
+  padding:13px 28px;border-radius:50px;border:none;
+  font-family:'Cairo',sans-serif;font-size:.9rem;font-weight:900;
+  cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:7px;
+  position:relative;overflow:hidden;
+}
+.btn svg{width:18px;height:18px}
+.btn-g{background:linear-gradient(135deg,#8B6914,#D4AF37,#FFD700);color:#03000A;background-size:200%;animation:gradShift 4s ease infinite}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,215,0,.4)}
+.btn-c{background:rgba(255,255,255,.05);border:1px solid var(--bdr);color:var(--dim)}
+.btn-c:hover{border-color:var(--g1);color:var(--g1)}
+.btn-n{background:linear-gradient(135deg,rgba(0,245,255,.15),rgba(0,128,255,.15));border:1px solid var(--n1);color:var(--n1)}
+.btn-n:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,245,255,.3)}
+.w100{width:100%;justify-content:center}
+
+/* ═══ COLORS ═══ */
+.color-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cdot{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .2s;flex-shrink:0}
+.cdot:hover,.cdot.on{border-color:white;transform:scale(1.3);box-shadow:0 0 12px currentColor}
+input[type=color]{width:28px;height:28px;border-radius:50%;border:2px solid var(--bdr);cursor:pointer;background:none;padding:2px}
+
+/* ═══ LIVE BOX ═══ */
+.live-box{
+  border:1px dashed rgba(255,215,0,.3);border-radius:14px;
+  padding:20px 14px;min-height:72px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.3);margin-bottom:20px;
+  position:relative;overflow:hidden;
+}
+.live-box::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,215,0,.05),transparent 70%);pointer-events:none}
+#liveText{font-family:'Amiri',serif;font-size:2rem;text-align:center;word-break:break-all;transition:color .3s;line-height:1.6;position:relative;z-index:1}
+
+/* ═══ RESULT CARDS ═══ */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.rcard{
+  background:var(--card);border:1px solid var(--bdr);border-radius:13px;
+  padding:14px 11px 10px;transition:all .22s;
+  animation:pop .3s ease both;
+}
+.rcard:hover{border-color:rgba(255,215,0,.4);background:rgba(255,215,0,.05);transform:translateY(-4px);box-shadow:0 12px 30px rgba(255,215,0,.1)}
+.rcard-txt{font-size:clamp(.85rem,2.2vw,1.05rem);text-align:center;min-height:42px;display:flex;align-items:center;justify-content:center;word-break:break-all;margin-bottom:9px;line-height:1.7}
+.rcard-acts{display:flex;gap:5px;justify-content:center}
+.act{
+  padding:5px 11px;border-radius:8px;border:1px solid var(--bdr);
+  background:rgba(255,255,255,.02);color:var(--dim);
+  font-family:'Cairo',sans-serif;font-size:.65rem;cursor:pointer;
+  display:flex;align-items:center;gap:4px;
+  position:relative;overflow:hidden;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),
+             box-shadow .22s ease,
+             border-color .22s ease,
+             background .22s ease,
+             color .22s ease;
+}
+.act svg{
+  width:12px;height:12px;flex-shrink:0;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),
+             filter .3s ease;
+}
+
+/* ── SAVE button (heart) ── */
+.act-save{border-color:rgba(248,113,113,.25)}
+.act-save:hover{
+  transform:translateY(-3px) scale(1.08);
+  border-color:#f87171;
+  color:#f87171;
+  background:rgba(248,113,113,.12);
+  box-shadow:0 6px 20px rgba(248,113,113,.35),
+             0 0 0 1px rgba(248,113,113,.2),
+             inset 0 0 14px rgba(248,113,113,.08);
+}
+.act-save:hover svg{
+  transform:scale(1.5) rotate(-10deg);
+  filter:drop-shadow(0 0 5px #f87171);
+  animation:heartBeat .4s ease;
+}
+@keyframes heartBeat{
+  0%{transform:scale(1.5) rotate(-10deg)}
+  30%{transform:scale(1.9) rotate(-10deg)}
+  60%{transform:scale(1.4) rotate(-10deg)}
+  100%{transform:scale(1.5) rotate(-10deg)}
+}
+.act-save.sv{
+  border-color:#f87171;color:#f87171;
+  background:rgba(248,113,113,.1);
+}
+.act-save.sv svg{filter:drop-shadow(0 0 4px #f87171)}
+
+/* ── COPY button ── */
+.act-copy{border-color:rgba(0,245,255,.2)}
+.act-copy:hover{
+  transform:translateY(-3px) scale(1.08);
+  border-color:var(--n1);
+  color:var(--n1);
+  background:rgba(0,245,255,.1);
+  box-shadow:0 6px 20px rgba(0,245,255,.3),
+             0 0 0 1px rgba(0,245,255,.18),
+             inset 0 0 14px rgba(0,245,255,.06);
+}
+.act-copy:hover svg{
+  transform:scale(1.4) rotate(8deg);
+  filter:drop-shadow(0 0 5px var(--n1));
+  animation:copyPop .35s ease;
+}
+@keyframes copyPop{
+  0%{transform:scale(1.4) rotate(8deg) translateY(0)}
+  40%{transform:scale(1.4) rotate(8deg) translateY(-3px)}
+  70%{transform:scale(1.4) rotate(8deg) translateY(1px)}
+  100%{transform:scale(1.4) rotate(8deg) translateY(0)}
+}
+/* flash overlay on copy click */
+.act-copy::after{
+  content:'';position:absolute;inset:0;border-radius:8px;
+  background:radial-gradient(circle at center,rgba(0,245,255,.4),transparent 70%);
+  opacity:0;pointer-events:none;
+  transition:opacity .15s;
+}
+.act-copy.flashing::after{opacity:1}
+
+/* ── SHARE button ── */
+.act-share{border-color:rgba(192,132,252,.2)}
+.act-share:hover{
+  transform:translateY(-3px) scale(1.08);
+  border-color:#c084fc;
+  color:#c084fc;
+  background:rgba(192,132,252,.1);
+  box-shadow:0 6px 20px rgba(192,132,252,.3),
+             0 0 0 1px rgba(192,132,252,.18),
+             inset 0 0 14px rgba(192,132,252,.06);
+}
+.act-share:hover svg{
+  transform:scale(1.4) rotate(-12deg);
+  filter:drop-shadow(0 0 5px #c084fc);
+  animation:shareSpin .4s ease;
+}
+@keyframes shareSpin{
+  0%{transform:scale(1.4) rotate(-12deg)}
+  50%{transform:scale(1.5) rotate(5deg)}
+  100%{transform:scale(1.4) rotate(-12deg)}
+}
+
+/* ── DELETE button (in favs) ── */
+.act-del{border-color:rgba(251,146,60,.2)}
+.act-del:hover{
+  transform:translateY(-3px) scale(1.08);
+  border-color:#fb923c;
+  color:#fb923c;
+  background:rgba(251,146,60,.1);
+  box-shadow:0 6px 20px rgba(251,146,60,.3),
+             inset 0 0 14px rgba(251,146,60,.06);
+}
+.act-del:hover svg{
+  transform:scale(1.35) rotate(15deg);
+  filter:drop-shadow(0 0 5px #fb923c);
+  animation:shake .3s ease;
+}
+@keyframes shake{
+  0%,100%{transform:scale(1.35) rotate(15deg) translateX(0)}
+  25%{transform:scale(1.35) rotate(15deg) translateX(-2px)}
+  75%{transform:scale(1.35) rotate(15deg) translateX(2px)}
+}
+
+/* active state for all act buttons */
+.act:active{
+  transform:scale(.93)!important;
+  transition-duration:.08s!important;
+}
+
+/* ═══ SEARCH ═══ */
+.search-wrap{position:relative;max-width:480px;margin:0 auto 25px}
+.search-ico{position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--dim);width:18px;height:18px}
+
+/* ═══ COMPARE ═══ */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.cmp-box{
+  background:rgba(0,0,0,.3);border:1px solid var(--bdr);border-radius:12px;
+  padding:16px;text-align:center;min-height:80px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;word-break:break-all;line-height:1.7;
+  transition:all .3s;cursor:default;
+}
+.cmp-box.has{border-color:rgba(255,215,0,.4);background:rgba(255,215,0,.04)}
+.cmp-vs{
+  text-align:center;color:var(--dim);font-size:1.5rem;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ═══ IMAGE MAKER ═══ */
+.tmpl-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tmpl-th{
+  width:48px;height:48px;border-radius:9px;cursor:pointer;
+  border:2px solid transparent;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.6rem;color:white;font-weight:700;text-align:center;flex-shrink:0;
+}
+.tmpl-th:hover,.tmpl-th.on{border-color:var(--g1);transform:scale(1.15);box-shadow:0 0 15px rgba(255,215,0,.4)}
+.cg label{display:block;color:var(--dim);font-size:.73rem;margin-bottom:5px}
+.sel{
+  width:100%;padding:8px 12px;background:rgba(255,255,255,.04);
+  border:1px solid var(--bdr);border-radius:9px;color:var(--txt);
+  font-family:'Cairo',sans-serif;font-size:.8rem;outline:none;
+}
+.sel option{background:#06001A}
+.canvas-wrap{text-align:center;margin-bottom:16px}
+#imgC{max-width:100%;border-radius:14px;border:1px solid var(--bdr);box-shadow:0 0 30px rgba(255,215,0,.1)}
+
+/* ═══ MANUAL ═══ */
+.sym-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.scat{padding:5px 11px;border:1px solid var(--bdr);border-radius:7px;background:rgba(255,255,255,.02);color:var(--dim);font-family:'Cairo',sans-serif;font-size:.72rem;cursor:pointer;transition:all .18s}
+.scat.on,.scat:hover{border-color:var(--n1);color:var(--n1)}
+.palette{display:flex;flex-wrap:wrap;gap:5px;max-height:120px;overflow-y:auto;padding:9px;background:rgba(0,0,0,.2);border-radius:10px;margin-bottom:12px}
+.sym{width:33px;height:33px;border:1px solid var(--bdr);border-radius:6px;background:rgba(255,255,255,.02);color:var(--txt);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .14s}
+.sym:hover{border-color:var(--n1);background:rgba(0,245,255,.08);transform:scale(1.2)}
+.mta{
+  width:100%;min-height:80px;background:rgba(255,255,255,.04);
+  border:1.5px solid var(--bdr);border-radius:11px;color:white;
+  font-family:'Cairo',sans-serif;font-size:1.1rem;text-align:center;
+  padding:13px;outline:none;resize:none;direction:rtl;line-height:1.8;
+}
+.mta:focus{border-color:var(--n1);box-shadow:0 0 0 2px rgba(0,245,255,.1)}
+
+/* ═══ FAVORITES ═══ */
+.fav-empty{text-align:center;padding:50px 20px;color:var(--dim)}
+.fav-empty svg{width:50px;height:50px;margin:0 auto 12px;display:block;opacity:.3}
+
+/* ═══ MODAL ═══ */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(8px)}
+.overlay.on{opacity:1;pointer-events:all}
+.modal{
+  background:linear-gradient(145deg,#0A0020,#050012);
+  border:1px solid rgba(255,215,0,.5);border-radius:22px;
+  padding:30px 24px;max-width:380px;width:92%;
+  animation:pop .3s ease;box-shadow:0 0 60px rgba(255,215,0,.15);
+}
+.modal h3{font-family:'Amiri',serif;font-size:1.5rem;color:var(--g1);text-align:center;margin-bottom:18px}
+.mtext{background:rgba(255,255,255,.04);border-radius:11px;padding:14px;text-align:center;font-size:1.05rem;margin-bottom:18px;word-break:break-all;line-height:1.8;border:1px dashed rgba(255,215,0,.25)}
+.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+.sbtn{padding:12px 8px;border-radius:11px;border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-size:.82rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s}
+.sbtn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.sbtn svg{width:18px;height:18px}
+.s-wa{background:#25d366;color:white}
+.s-tg{background:#229ed9;color:white}
+.s-cp{background:linear-gradient(135deg,var(--g1),var(--g2));color:#03000A;grid-column:span 2}
+.s-cl{width:100%;padding:9px;background:rgba(255,255,255,.04);border:1px solid var(--bdr);border-radius:10px;color:var(--dim);font-family:'Cairo',sans-serif;cursor:pointer;margin-top:3px}
+
+/* ═══ TOAST ═══ */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(120px);background:linear-gradient(135deg,#8B6914,var(--g1));color:#03000A;padding:11px 26px;border-radius:50px;font-weight:700;font-size:.88rem;z-index:600;transition:transform .4s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:7px;box-shadow:0 8px 30px rgba(255,215,0,.4);pointer-events:none}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.toast svg{width:17px;height:17px}
+
+/* ═══ CONFETTI ═══ */
+.cp{position:fixed;width:8px;height:8px;pointer-events:none;z-index:1000;animation:cfall 1.2s ease-out forwards}
+@keyframes cfall{0%{opacity:1;transform:translateY(0) rotate(0) scale(1)}100%{opacity:0;transform:translateY(280px) rotate(720deg) scale(.2)}}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#8B6914;border-radius:2px}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+
+/* ══════════════════════════════
+   WORLD-CLASS HOVER EFFECTS
+══════════════════════════════ */
+
+/* — Main buttons: magnetic lift + glow burst — */
+.btn-main,.btn,.btn-g,.btn-n,.btn-c,.btn-gold,.btn-neon{
+  position:relative;overflow:hidden;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),
+             box-shadow .25s ease,
+             border-color .25s ease,
+             background .25s ease;
+}
+
+/* Ripple layer on every button */
+.btn-main::after,.btn::after{
+  content:'';
+  position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18) 0%,transparent 65%);
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.btn-main:hover::after,.btn:hover::after{opacity:1}
+
+/* Gold button */
+.btn-g:hover{
+  transform:translateY(-4px) scale(1.02);
+  box-shadow:0 0 0 2px rgba(255,215,0,.4),
+             0 8px 25px rgba(255,215,0,.5),
+             0 0 60px rgba(255,215,0,.2),
+             inset 0 1px 0 rgba(255,255,255,.3);
+  filter:brightness(1.12);
+}
+.btn-g:active{transform:translateY(-1px) scale(.99);transition-duration:.1s}
+
+/* Neon button */
+.btn-n:hover{
+  transform:translateY(-4px) scale(1.02);
+  box-shadow:0 0 0 2px rgba(0,245,255,.5),
+             0 8px 25px rgba(0,245,255,.45),
+             0 0 60px rgba(0,245,255,.2),
+             inset 0 0 20px rgba(0,245,255,.1);
+  border-color:var(--n1);
+  color:#fff;
+  filter:brightness(1.1);
+}
+.btn-n:active{transform:translateY(-1px);transition-duration:.1s}
+
+/* Ghost/card button */
+.btn-c:hover{
+  transform:translateY(-3px);
+  border-color:rgba(255,215,0,.6);
+  color:var(--g1);
+  background:rgba(255,215,0,.07);
+  box-shadow:0 4px 20px rgba(255,215,0,.15),inset 0 0 12px rgba(255,215,0,.05);
+}
+
+/* Splash gold button */
+.btn-gold:hover{
+  transform:translateY(-5px) scale(1.03);
+  box-shadow:0 0 0 3px rgba(255,215,0,.3),
+             0 15px 40px rgba(255,215,0,.55),
+             0 0 80px rgba(255,215,0,.2);
+  filter:brightness(1.15);
+}
+
+/* Splash neon button */
+.btn-neon:hover{
+  transform:translateY(-5px) scale(1.03);
+  box-shadow:0 0 0 3px rgba(0,245,255,.35),
+             0 15px 40px rgba(0,245,255,.5),
+             0 0 80px rgba(0,245,255,.15);
+}
+
+/* Nav buttons */
+.nav-btn{
+  position:relative;overflow:hidden;
+  transition:all .22s cubic-bezier(.34,1.56,.64,1);
+}
+.nav-btn::before{
+  content:'';position:absolute;bottom:0;left:50%;right:50%;
+  height:2px;background:linear-gradient(90deg,var(--g1),var(--n1));
+  border-radius:2px;transition:left .25s ease,right .25s ease;
+}
+.nav-btn:hover::before,.nav-btn.on::before{left:10%;right:10%}
+.nav-btn:hover{
+  transform:translateY(-2px);
+  color:var(--g1);
+  background:rgba(255,215,0,.06);
+  border-color:rgba(255,215,0,.25);
+}
+
+/* Result cards */
+.rcard{
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),
+             box-shadow .25s ease,border-color .25s ease,
+             background .25s ease;
+  cursor:default;
+}
+.rcard:hover{
+  transform:translateY(-6px) scale(1.02);
+  border-color:rgba(255,215,0,.55);
+  background:linear-gradient(135deg,rgba(255,215,0,.09),rgba(255,165,0,.04));
+  box-shadow:0 16px 40px rgba(255,215,0,.15),
+             0 0 0 1px rgba(255,215,0,.2),
+             inset 0 0 30px rgba(255,215,0,.04);
+}
+
+/* act transitions already defined above with individual classes */
+
+/* Chips */
+.chip{transition:all .2s cubic-bezier(.34,1.56,.64,1)}
+.chip:hover{transform:translateY(-2px) scale(1.05)}
+.chip.on{transform:translateY(-1px)}
+
+/* Symbol buttons */
+.sym{transition:all .15s cubic-bezier(.34,1.56,.64,1)}
+.sym:hover{
+  transform:scale(1.35) rotate(-5deg);
+  border-color:var(--n1);
+  background:rgba(0,245,255,.12);
+  box-shadow:0 0 12px rgba(0,245,255,.3);
+}
+
+/* Color dots */
+.cdot{transition:all .2s cubic-bezier(.34,1.56,.64,1)}
+.cdot:hover{transform:scale(1.4) rotate(10deg)}
+
+/* Template thumbs */
+.tmpl-th{transition:all .2s cubic-bezier(.34,1.56,.64,1)}
+.tmpl-th:hover{transform:scale(1.2) translateY(-3px);box-shadow:0 8px 20px rgba(255,215,0,.4)}
+
+/* Compare boxes */
+.cmp-box{transition:all .25s ease}
+.cmp-box.has:hover{transform:scale(1.02);box-shadow:0 8px 25px rgba(255,215,0,.2)}
+
+/* Share buttons in modal */
+.sbtn{transition:all .22s cubic-bezier(.34,1.56,.64,1)}
+.sbtn:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.15)}
+.sbtn:active{transform:scale(.97)}
+
+/* Category chips in store */
+.scat{transition:all .18s cubic-bezier(.34,1.56,.64,1)}
+.scat:hover{transform:translateY(-2px) scale(1.06)}
+
+/* Input focus ring pulse */
+.inp:focus{animation:inputPulse .5s ease}
+@keyframes inputPulse{
+  0%{box-shadow:0 0 0 0 rgba(255,215,0,.4)}
+  70%{box-shadow:0 0 0 8px rgba(255,215,0,0)}
+  100%{box-shadow:0 0 0 3px rgba(255,215,0,.1),0 0 25px rgba(255,215,0,.15)}
+}
+
+/* Scroll ripple on cards — mouse position tracking */
+.rcard,.btn,.btn-main{--mx:50%;--my:50%}
+
+/* ══════════════════════════════
+   FULL RESPONSIVE DESIGN
+══════════════════════════════ */
+
+/* ── Desktop large ── */
+@media(min-width:1024px){
+  .wrap{padding:90px 30px 80px}
+  .rgrid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .compare-grid{grid-template-columns:1fr auto 1fr}
+  .img-2col{grid-template-columns:1fr 1fr}
+  .nav-inner{padding:14px 30px}
+}
+
+/* ── Tablet ── */
+@media(max-width:900px){
+  .wrap{padding:80px 18px 60px}
+  .rgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  .img-2col{grid-template-columns:1fr 1fr}
+  .splash-title{font-size:clamp(2.2rem,6vw,3.5rem)}
+}
+
+/* ── Mobile ── */
+@media(max-width:640px){
+  body{cursor:auto}
+  #cur,#cur2{display:none}
+  .wrap{padding:72px 12px 50px}
+  .nav-inner{padding:10px 12px}
+  .nav-btn span{display:none}
+  .nav-btn{padding:8px 10px}
+  .nav-btn svg{width:18px;height:18px}
+  .rgrid{grid-template-columns:1fr 1fr;gap:8px}
+  .compare-grid{grid-template-columns:1fr}
+  .cmp-vs{display:none}
+  .img-2col{grid-template-columns:1fr}
+  .splash-stats{gap:16px}
+  .splash-stats .stat-num{font-size:1.3rem}
+  .splash-btns{max-width:100%}
+  .btn-main{padding:14px 22px;font-size:.92rem}
+  .sec-title{font-size:clamp(1.4rem,5vw,2rem)}
+  .card{padding:18px 14px}
+  .chips{gap:5px}
+  .chip{padding:5px 11px;font-size:.72rem}
+  #imgC{width:100%;height:auto}
+  .tmpl-row{gap:6px}
+  .tmpl-th{width:42px;height:42px;font-size:.55rem}
+  .modal{padding:22px 16px}
+  .share-grid{gap:7px}
+  .rcard{padding:12px 9px 8px}
+  .rcard-txt{font-size:.82rem;min-height:36px}
+  .live-box{padding:14px 10px;min-height:60px}
+  #liveText{font-size:1.5rem}
+  .sym-row{gap:4px}
+  .scat{padding:4px 9px;font-size:.68rem}
+  .palette{max-height:100px}
+  .sym{width:30px;height:30px;font-size:.92rem}
+}
+
+/* ── Small mobile ── */
+@media(max-width:380px){
+  .rgrid{grid-template-columns:1fr}
+  .splash-stats{gap:12px}
+  .nav-btn{padding:7px 8px}
+}
+
+.img-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+<canvas id="bgc"></canvas>
+
+<div id="app">
+
+<!-- ════════════════════════════
+     PAGE: SPLASH
+════════════════════════════ -->
+<div class="page show" id="pg-splash">
+  <div class="splash-logo">
+    <div class="splash-logo-inner">✦</div>
+  </div>
+  <div class="splash-site-name"><span class="logo-de">de</span><span class="logo-name">Name</span></div>
+  <div class="splash-badge">✦ <span data-i18n="splash_badge">النسخة الاحترافية الكاملة</span> ✦</div>
+  <h1 class="splash-title" data-i18n="splash_title">زخرفة الأسماء</h1>
+  <p class="splash-sub" data-i18n="splash_sub">حوّل اسمك إلى تحفة فنية لا تُنسى</p>
+
+  <div class="splash-btns">
+    <button class="btn-main btn-gold" onclick="goPage('decorate')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span data-i18n="splash_btn1">ابدأ الزخرفة الآن</span>
+    </button>
+    <button class="btn-main btn-neon" onclick="goPage('store')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span data-i18n="splash_btn2">متجر الزخارف</span>
+    </button>
+  </div>
+
+  <div class="splash-stats">
+    <div class="stat"><div class="stat-num">200+</div><div class="stat-lbl" data-i18n="stat1">زخرفة</div></div>
+    <div class="stat"><div class="stat-num">11</div><div class="stat-lbl" data-i18n="stat2">فئة</div></div>
+    <div class="stat"><div class="stat-num">8</div><div class="stat-lbl" data-i18n="stat3">قوالب صور</div></div>
+    <div class="stat"><div class="stat-num">∞</div><div class="stat-lbl" data-i18n="stat4">إمكانيات</div></div>
+  </div>
+
+  <div class="scroll-hint">
+    <span data-i18n="scroll_hint">اكتشف</span>
+    <div class="scroll-hint-line"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     NAVBAR
+════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="goPage('splash')">
+      <span class="logo-de">de</span><span class="logo-name">Name</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn" id="nb-decorate" onclick="goPage('decorate')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span data-i18n="nav_decorate">زخرفة</span>
+      </button>
+      <button class="nav-btn" id="nb-store" onclick="goPage('store')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+        <span data-i18n="nav_store">متجر</span>
+      </button>
+      <button class="nav-btn" id="nb-compare" onclick="goPage('compare')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span data-i18n="nav_compare">مقارنة</span>
+      </button>
+      <button class="nav-btn" id="nb-manual" onclick="goPage('manual')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <span data-i18n="nav_manual">يدوي</span>
+      </button>
+      <button class="nav-btn" id="nb-image" onclick="goPage('image')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span data-i18n="nav_image">صورة</span>
+      </button>
+      <button class="nav-btn" id="nb-favs" onclick="goPage('favs')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        <span data-i18n="nav_favs">مفضلة</span>
+      </button>
+      <button class="nav-btn nav-settings-btn" id="nb-settings" onclick="goPage('settings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span data-i18n="nav_settings">إعدادات</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════════════════
+     PAGE: DECORATE
+════════════════════════════ -->
+<div class="page" id="pg-decorate">
+  <div class="wrap">
+    <h2 class="sec-title">✨ زخرف اسمك</h2>
+    <p class="sec-sub">أدخل اسمك واختر الفئة والألوان</p>
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot">✦</div><div class="divider-line"></div></div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="slabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>معاينة فورية</div>
+      <div class="live-box"><div id="liveText" style="color:#FFD700">✨ اكتب اسمك ✨</div></div>
+      <div class="slabel" style="margin-top:4px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/></svg>الاسم</div>
+      <input class="inp" id="nameIn" placeholder="أدخل اسمك هنا..." maxlength="28" oninput="onType()" style="margin-bottom:16px">
+      <div class="slabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>الفئة</div>
+      <div class="chips" id="catChips">
+        <button class="chip on" data-c="all">🌟 الكل</button>
+        <button class="chip" data-c="royal">👑 ملكي</button>
+        <button class="chip" data-c="stars">⭐ نجوم</button>
+        <button class="chip" data-c="flowers">🌸 زهور</button>
+        <button class="chip" data-c="gems">💎 جواهر</button>
+        <button class="chip" data-c="mystic">🔮 غامض</button>
+        <button class="chip" data-c="fire">🔥 ناري</button>
+        <button class="chip" data-c="cute">🎀 لطيف</button>
+        <button class="chip" data-c="modern">✒️ عصري</button>
+        <button class="chip" data-c="nature">🍃 طبيعي</button>
+        <button class="chip" data-c="galaxy">🌌 مجرة</button>
+        <button class="chip" data-c="arabic">☬ كلاسيكي</button>
+      </div>
+      <div class="slabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/></svg>اللون</div>
+      <div class="color-row" style="margin-bottom:18px">
+        <div class="cdot on" style="background:#FFD700" data-col="#FFD700" onclick="pickColor(this)"></div>
+        <div class="cdot" style="background:#00F5FF" data-col="#00F5FF" onclick="pickColor(this)"></div>
+        <div class="cdot" style="background:#FF6B6B" data-col="#FF6B6B" onclick="pickColor(this)"></div>
+        <div class="cdot" style="background:#C084FC" data-col="#C084FC" onclick="pickColor(this)"></div>
+        <div class="cdot" style="background:#4ADE80" data-col="#4ADE80" onclick="pickColor(this)"></div>
+        <div class="cdot" style="background:#FB923C" data-col="#FB923C" onclick="pickColor(this)"></div>
+        <div class="cdot" style="background:#F472B6" data-col="#F472B6" onclick="pickColor(this)"></div>
+        <div class="cdot" style="background:#FFFFFF" data-col="#FFFFFF" onclick="pickColor(this)"></div>
+        <div class="cdot" style="background:linear-gradient(135deg,#FFD700,#00F5FF,#FF6B6B,#C084FC)" data-col="rainbow" onclick="pickColor(this)"></div>
+        <input type="color" id="custCol" value="#FFD700" onchange="custColor(this)" title="لون مخصص">
+      </div>
+      <button class="btn btn-g w100" onclick="generate()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        ✨ زخرف الاسم ✨
+      </button>
+    </div>
+
+    <div id="resArea" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+        <div class="slabel" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:15px;height:15px"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>النتائج</div>
+        <div style="display:flex;gap:7px">
+          <span id="rCount" style="color:var(--dim);font-size:.78rem;align-self:center"></span>
+          <button class="btn btn-c" onclick="generate()" style="padding:8px 16px;font-size:.75rem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>تجديد
+          </button>
+        </div>
+      </div>
+      <div class="rgrid" id="resGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PAGE: STORE
+════════════════════════════ -->
+<div class="page" id="pg-store">
+  <div class="wrap">
+    <h2 class="sec-title">🏪 متجر الزخارف</h2>
+    <p class="sec-sub">تصفح وابحث في مكتبة الزخارف الكاملة</p>
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot">✦</div><div class="divider-line"></div></div>
+
+    <div class="card neon-border" style="margin-bottom:16px">
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="inp neon" id="storeSearch" placeholder="ابحث باسمك..." oninput="storeSearch()" style="padding-right:48px">
+      </div>
+      <div class="chips" id="storeChips">
+        <button class="chip n on" data-c="all">🌟 الكل</button>
+        <button class="chip n" data-c="royal">👑 ملكي</button>
+        <button class="chip n" data-c="stars">⭐ نجوم</button>
+        <button class="chip n" data-c="flowers">🌸 زهور</button>
+        <button class="chip n" data-c="gems">💎 جواهر</button>
+        <button class="chip n" data-c="mystic">🔮 غامض</button>
+        <button class="chip n" data-c="fire">🔥 ناري</button>
+        <button class="chip n" data-c="cute">🎀 لطيف</button>
+        <button class="chip n" data-c="modern">✒️ عصري</button>
+        <button class="chip n" data-c="nature">🍃 طبيعي</button>
+        <button class="chip n" data-c="galaxy">🌌 مجرة</button>
+        <button class="chip n" data-c="arabic">☬ كلاسيكي</button>
+      </div>
+    </div>
+    <div class="rgrid" id="storeGrid"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PAGE: COMPARE
+════════════════════════════ -->
+<div class="page" id="pg-compare">
+  <div class="wrap">
+    <h2 class="sec-title">⚖️ مقارنة الزخارف</h2>
+    <p class="sec-sub">قارن زخرفتين جنباً إلى جنب</p>
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot">✦</div><div class="divider-line"></div></div>
+
+    <div class="card" style="margin-bottom:16px">
+      <input class="inp" id="cmpName" placeholder="أدخل اسمك للمقارنة..." maxlength="20" oninput="loadCompare()" style="margin-bottom:16px">
+      <div class="compare-grid">
+        <div>
+          <div class="slabel">الزخرفة الأولى</div>
+          <div class="chips" id="cmp1Chips" style="margin-bottom:10px"></div>
+        </div>
+        <div class="cmp-vs">VS</div>
+        <div>
+          <div class="slabel neon">الزخرفة الثانية</div>
+          <div class="chips" id="cmp2Chips" style="margin-bottom:10px"></div>
+        </div>
+      </div>
+      <div class="compare-grid" style="margin-top:8px">
+        <div class="cmp-box" id="cmpBox1">سيظهر هنا</div>
+        <div class="cmp-box" id="cmpBox2">سيظهر هنا</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn btn-g" onclick="saveCmp(1)" style="flex:1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          حفظ الأولى
+        </button>
+        <button class="btn btn-n" onclick="saveCmp(2)" style="flex:1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          حفظ الثانية
+        </button>
+        <button class="btn btn-c" onclick="shuffleCmp()" style="flex:1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+          خلط جديد
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PAGE: MANUAL
+════════════════════════════ -->
+<div class="page" id="pg-manual">
+  <div class="wrap">
+    <h2 class="sec-title">✒️ المحرر اليدوي</h2>
+    <p class="sec-sub">اصنع زخرفتك بنفسك من الصفر</p>
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot">✦</div><div class="divider-line"></div></div>
+    <div class="card neon-border">
+      <div class="sym-row" id="symCats">
+        <button class="scat on" data-g="stars">⭐ نجوم</button>
+        <button class="scat" data-g="flowers">🌸 زهور</button>
+        <button class="scat" data-g="arrows">➤ أسهم</button>
+        <button class="scat" data-g="brackets">❰ إطارات</button>
+        <button class="scat" data-g="shapes">◆ أشكال</button>
+        <button class="scat" data-g="hearts">♥ قلوب</button>
+        <button class="scat" data-g="arabic">꧁ عربي</button>
+        <button class="scat" data-g="emoji">🔥 إيموجي</button>
+        <button class="scat" data-g="lines">═ خطوط</button>
+        <button class="scat" data-g="dots">· نقاط</button>
+      </div>
+      <div class="palette" id="symPalette"></div>
+      <div class="live-box" style="margin-bottom:12px;border-color:rgba(0,245,255,.3)">
+        <div id="manualPreview" style="font-family:'Amiri',serif;font-size:1.7rem;text-align:center;word-break:break-all;color:var(--n1);line-height:1.6">معاينة الزخرفة</div>
+      </div>
+      <textarea class="mta" id="meditor" placeholder="اكتب اسمك ثم أضف الرموز..." oninput="updateManualPreview()"></textarea>
+      <div style="display:flex;gap:7px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn btn-c" onclick="mClear()" style="flex:1;font-size:.78rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/></svg>مسح</button>
+        <button class="btn btn-c" onclick="mCopy()" style="flex:1;font-size:.78rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>نسخ</button>
+        <button class="btn btn-g" onclick="mSave()" style="flex:1;font-size:.78rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>حفظ</button>
+        <button class="btn btn-n" onclick="mShare()" style="flex:1;font-size:.78rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>مشاركة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PAGE: IMAGE
+════════════════════════════ -->
+<div class="page" id="pg-image">
+  <div class="wrap">
+    <h2 class="sec-title">🖼️ صانع صورة البروفايل</h2>
+    <p class="sec-sub">صورة احترافية جاهزة للنشر</p>
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot">✦</div><div class="divider-line"></div></div>
+    <div class="card">
+      <div class="img-2col">
+        <div class="cg"><label>الاسم</label><input class="inp" id="imgName" placeholder="اسمك..." maxlength="20" style="padding:9px 16px;font-size:.88rem;border-radius:9px" oninput="drawC()"></div>
+        <div class="cg"><label>الخط</label>
+          <select class="sel" id="imgFont" onchange="drawC()">
+            <option value="'Amiri',serif">أميري الكلاسيكي</option>
+            <option value="'Tajawal',sans-serif">تجوال</option>
+            <option value="'Cairo',sans-serif">القاهرة</option>
+          </select>
+        </div>
+        <div class="cg"><label>شكل الإطار</label>
+          <select class="sel" id="imgShape" onchange="drawC()">
+            <option value="circle">دائرة</option>
+            <option value="rounded">مستطيل ناعم</option>
+            <option value="square">مربع</option>
+            <option value="diamond">ماسة</option>
+            <option value="hexagon">سداسي</option>
+          </select>
+        </div>
+        <div class="cg"><label>نمط الحدود</label>
+          <select class="sel" id="imgBorder" onchange="drawC()">
+            <option value="glow">توهج</option>
+            <option value="double">مزدوج</option>
+            <option value="dashed">منقط</option>
+            <option value="rainbow">قوس قزح</option>
+          </select>
+        </div>
+      </div>
+      <div class="slabel">القالب</div>
+      <div class="tmpl-row" id="tmplRow"></div>
+      <div class="canvas-wrap"><canvas id="imgC" width="420" height="420"></canvas></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-g" onclick="dlC()" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>تحميل PNG</button>
+        <button class="btn btn-c" onclick="saveCFav()" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>حفظ للمفضلة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PAGE: FAVORITES
+════════════════════════════ -->
+<div class="page" id="pg-favs">
+  <div class="wrap">
+    <h2 class="sec-title">❤️ المفضلة</h2>
+    <p class="sec-sub">زخارفك المحفوظة</p>
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot">✦</div><div class="divider-line"></div></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <div class="slabel" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>المحفوظة</div>
+        <button class="btn btn-c" onclick="clearFavs()" style="padding:7px 14px;font-size:.72rem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/></svg>مسح الكل
+        </button>
+      </div>
+      <div id="favsWrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PAGE: SETTINGS
+════════════════════════════ -->
+<div class="page" id="pg-settings">
+  <div class="wrap">
+    <h2 class="sec-title" id="st-title">⚙️ الإعدادات</h2>
+    <p class="sec-sub" id="st-sub">خصّص تجربتك في deName</p>
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot">✦</div><div class="divider-line"></div></div>
+
+    <div class="settings-grid">
+
+      <!-- LANGUAGE -->
+      <div class="setting-card">
+        <div class="setting-icon gold">🌐</div>
+        <div class="setting-label" id="sl-lang">اللغة</div>
+        <div class="setting-title" id="st-lang">تغيير اللغة</div>
+        <div class="setting-desc" id="sd-lang">اختر لغة الواجهة</div>
+        <div class="lang-btns">
+          <button class="lang-btn on" id="lb-ar" onclick="setLang('ar')">
+            <span class="flag">🇸🇦</span><span>العربية</span>
+          </button>
+          <button class="lang-btn" id="lb-en" onclick="setLang('en')">
+            <span class="flag">🇬🇧</span><span>English</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- THEME COLOR -->
+      <div class="setting-card neon">
+        <div class="setting-icon neon-i">🎨</div>
+        <div class="setting-label" id="sl-theme">اللون</div>
+        <div class="setting-title" id="st-theme">لون الواجهة</div>
+        <div class="setting-desc" id="sd-theme">اختر لون أساسي للموقع</div>
+        <div class="theme-row" id="themeRow">
+          <div class="theme-dot on" style="background:linear-gradient(135deg,#FFD700,#FFA500)" data-t="gold" onclick="setTheme(this)" title="ذهبي"></div>
+          <div class="theme-dot" style="background:linear-gradient(135deg,#00F5FF,#0080FF)" data-t="neon" onclick="setTheme(this)" title="نيون"></div>
+          <div class="theme-dot" style="background:linear-gradient(135deg,#C084FC,#8B5CF6)" data-t="purple" onclick="setTheme(this)" title="بنفسجي"></div>
+          <div class="theme-dot" style="background:linear-gradient(135deg,#F9A8D4,#EC4899)" data-t="rose" onclick="setTheme(this)" title="وردي"></div>
+          <div class="theme-dot" style="background:linear-gradient(135deg,#6EE7B7,#10B981)" data-t="green" onclick="setTheme(this)" title="أخضر"></div>
+          <div class="theme-dot" style="background:linear-gradient(135deg,#FB923C,#EF4444)" data-t="fire" onclick="setTheme(this)" title="ناري"></div>
+        </div>
+      </div>
+
+      <!-- FONT SIZE -->
+      <div class="setting-card">
+        <div class="setting-icon purple">🔤</div>
+        <div class="setting-label" id="sl-font">الخط</div>
+        <div class="setting-title" id="st-font">حجم الزخارف</div>
+        <div class="setting-desc" id="sd-font">تحكم في حجم نص الزخارف</div>
+        <div class="slider-wrap">
+          <span class="slider-lbl">A</span>
+          <input type="range" id="fontSlider" min="80" max="130" value="100" oninput="setFontSize(this.value)">
+          <span class="slider-lbl" style="font-size:1.1rem">A</span>
+        </div>
+        <div style="text-align:center;margin-top:8px;color:var(--g1);font-size:.78rem" id="fontVal">100%</div>
+      </div>
+
+      <!-- RESULT COUNT -->
+      <div class="setting-card neon">
+        <div class="setting-icon neon-i">🔢</div>
+        <div class="setting-label" id="sl-count">النتائج</div>
+        <div class="setting-title" id="st-count">عدد النتائج</div>
+        <div class="setting-desc" id="sd-count">كم زخرفة تظهر عند الضغط على زخرف</div>
+        <div class="count-btns">
+          <button class="count-btn" data-n="20" onclick="setCount(this)">20</button>
+          <button class="count-btn on" data-n="all" onclick="setCount(this)" id="ct-all">الكل</button>
+          <button class="count-btn" data-n="50" onclick="setCount(this)">50</button>
+        </div>
+      </div>
+
+      <!-- ANIMATIONS -->
+      <div class="setting-card">
+        <div class="setting-icon gold">✨</div>
+        <div class="setting-label" id="sl-anim">المؤثرات</div>
+        <div class="setting-title" id="st-anim">الأنيميشن والكونفيتي</div>
+        <div class="setting-desc" id="sd-anim">تشغيل أو إيقاف تأثيرات الحفظ والنسخ</div>
+        <div class="toggle-wrap">
+          <span style="font-size:.82rem;color:var(--txt)" id="sl-anim-on">مفعّل</span>
+          <label class="toggle">
+            <input type="checkbox" id="togAnim" checked onchange="setSetting('anim',this.checked)">
+            <div class="toggle-track"></div>
+            <div class="toggle-thumb"></div>
+          </label>
+        </div>
+      </div>
+
+      <!-- STARS BG -->
+      <div class="setting-card neon">
+        <div class="setting-icon neon-i">🌌</div>
+        <div class="setting-label" id="sl-bg">الخلفية</div>
+        <div class="setting-title" id="st-bg">خلفية النجوم المتحركة</div>
+        <div class="setting-desc" id="sd-bg">تشغيل أو إيقاف الخلفية الكونية</div>
+        <div class="toggle-wrap">
+          <span style="font-size:.82rem;color:var(--txt)" id="sl-bg-on">مفعّلة</span>
+          <label class="toggle neon">
+            <input type="checkbox" id="togBg" checked onchange="setSetting('bg',this.checked)">
+            <div class="toggle-track"></div>
+            <div class="toggle-thumb"></div>
+          </label>
+        </div>
+      </div>
+
+      <!-- COPY FORMAT -->
+      <div class="setting-card">
+        <div class="setting-icon orange">📋</div>
+        <div class="setting-label" id="sl-copy">النسخ</div>
+        <div class="setting-title" id="st-copy">تنسيق النسخ</div>
+        <div class="setting-desc" id="sd-copy">كيف تُنسخ الزخرفة عند الضغط على نسخ</div>
+        <div class="count-btns">
+          <button class="count-btn on" data-f="plain" onclick="setCopyFmt(this)" id="cf-plain">نص</button>
+          <button class="count-btn" data-f="lines" onclick="setCopyFmt(this)">سطرين</button>
+          <button class="count-btn" data-f="hash" onclick="setCopyFmt(this)">#هاشتاق</button>
+        </div>
+      </div>
+
+      <!-- SOUND -->
+      <div class="setting-card neon">
+        <div class="setting-icon green">🔊</div>
+        <div class="setting-label" id="sl-sound">الصوت</div>
+        <div class="setting-title" id="st-sound">صوت النقر</div>
+        <div class="setting-desc" id="sd-sound">صوت خفيف عند النسخ والحفظ</div>
+        <div class="toggle-wrap">
+          <span style="font-size:.82rem;color:var(--txt)" id="sl-sound-off">موقف</span>
+          <label class="toggle neon">
+            <input type="checkbox" id="togSound" onchange="setSetting('sound',this.checked)">
+            <div class="toggle-track"></div>
+            <div class="toggle-thumb"></div>
+          </label>
+        </div>
+      </div>
+
+    </div><!-- /settings-grid -->
+
+    <!-- ABOUT -->
+    <div class="about-card">
+      <div class="about-logo"><span class="logo-de">de</span><span class="logo-name">Name</span></div>
+      <div class="about-version" id="about-ver">النسخة 3.0 — صُنع بالذوق والإتقان ✦</div>
+      <div class="about-links">
+        <span class="about-link" onclick="toast('💡 قريباً!')">سياسة الخصوصية</span>
+        <span class="about-link" onclick="toast('💡 قريباً!')">اتصل بنا</span>
+        <span class="about-link" onclick="toast('⭐ شكراً لك!')">قيّم التطبيق</span>
+      </div>
+      <button class="reset-btn" onclick="resetAll()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+        <span id="reset-lbl">إعادة ضبط جميع الإعدادات</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<!-- MODAL -->
+<div class="overlay" id="shareModal">
+  <div class="modal">
+    <h3>🔗 مشاركة</h3>
+    <div class="mtext" id="mtext"></div>
+    <div class="share-grid">
+      <button class="sbtn s-wa" onclick="doWa()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>واتساب</button>
+      <button class="sbtn s-tg" onclick="doTg()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>تيليغرام</button>
+      <button class="sbtn s-cp" onclick="doCP()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>نسخ النص</button>
+    </div>
+    <button class="s-cl" onclick="closeModal()">إغلاق</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg">تم!</span>
+</div>
+
+<script>
+/* ══════════════════════════════
+   CURSOR
+══════════════════════════════ */
+const C=document.getElementById('cur'),R=document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;C.style.left=mx+'px';C.style.top=my+'px'});
+(function anim(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;R.style.left=rx+'px';R.style.top=ry+'px';requestAnimationFrame(anim)})();
+document.addEventListener('mousedown',()=>{C.style.transform='translate(-50%,-50%) scale(2)';R.style.width='50px';R.style.height='50px'});
+document.addEventListener('mouseup',()=>{C.style.transform='translate(-50%,-50%) scale(1)';R.style.width='32px';R.style.height='32px'});
+
+/* ══════════════════════════════
+   BACKGROUND
+══════════════════════════════ */
+const BC=document.getElementById('bgc');
+const bx=BC.getContext('2d');
+function resizeBg(){BC.width=window.innerWidth;BC.height=window.innerHeight}
+resizeBg();window.addEventListener('resize',resizeBg);
+
+const STARS=Array.from({length:220},()=>({
+  x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,
+  r:Math.random()*1.5+.2,sp:Math.random()*.2+.03,
+  o:Math.random(),bo:Math.random(),bsp:Math.random()*.006+.002,
+  gold:Math.random()>.7
+}));
+const METEORS=[];
+function spawnM(){METEORS.push({x:-80,y:Math.random()*window.innerHeight*.6,sp:Math.random()*8+5,len:Math.random()*80+40,o:1});setTimeout(spawnM,Math.random()*6000+4000)}
+spawnM();
+let bf=0;
+(function bgLoop(){
+  bf++;bx.clearRect(0,0,BC.width,BC.height);
+  const bg=bx.createRadialGradient(BC.width/2,BC.height/2,0,BC.width/2,BC.height/2,BC.width);
+  bg.addColorStop(0,'#0A0020');bg.addColorStop(.5,'#06001A');bg.addColorStop(1,'#03000A');
+  bx.fillStyle=bg;bx.fillRect(0,0,BC.width,BC.height);
+  // nebulae
+  [[BC.width*.2,BC.height*.3,300,'rgba(255,215,0,'],[BC.width*.8,BC.height*.7,250,'rgba(0,245,255,'],[BC.width*.5,BC.height*.5,400,'rgba(128,0,255,']].forEach(([x,y,r,c])=>{
+    const g=bx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,c+'0.055)');g.addColorStop(1,c+'0)');
+    bx.fillStyle=g;bx.fillRect(0,0,BC.width,BC.height);
+  });
+  STARS.forEach(s=>{
+    s.o+=s.bsp*(s.bo<.5?1:-1);
+    if(s.o>1){s.o=1;s.bo=.5+Math.random()}
+    if(s.o<.1){s.o=.1;s.bo=Math.random()*.5}
+    s.y-=s.sp;if(s.y<-5){s.y=BC.height+5;s.x=Math.random()*BC.width}
+    bx.beginPath();bx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    bx.fillStyle=s.gold?`rgba(255,215,0,${s.o*.6})`:`rgba(255,255,255,${s.o*.5})`;bx.fill();
+  });
+  for(let i=METEORS.length-1;i>=0;i--){
+    const m=METEORS[i];
+    const mg=bx.createLinearGradient(m.x,m.y,m.x-m.len,m.y+m.len*.4);
+    mg.addColorStop(0,`rgba(255,245,200,${m.o})`);mg.addColorStop(1,'rgba(0,0,0,0)');
+    bx.beginPath();bx.moveTo(m.x,m.y);bx.lineTo(m.x-m.len,m.y+m.len*.4);
+    bx.strokeStyle=mg;bx.lineWidth=1.5;bx.stroke();
+    m.x+=m.sp*1.5;m.y+=m.sp*.4;m.o-=.015;
+    if(m.o<=0)METEORS.splice(i,1);
+  }
+  requestAnimationFrame(bgLoop);
+})();
+
+/* ══════════════════════════════
+   PAGES
+══════════════════════════════ */
+let curPage='splash';
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  document.getElementById('pg-'+id).classList.add('show');
+  const nb=document.getElementById('navbar');
+  if(id==='splash'){nb.style.display='none'}
+  else{
+    nb.style.display='block';
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('on'));
+    const nb2=document.getElementById('nb-'+id);if(nb2)nb2.classList.add('on');
+  }
+  curPage=id;window.scrollTo(0,0);
+  if(id==='store')renderStore();
+  if(id==='favs')renderFavs();
+  if(id==='compare')initCompare();
+  if(id==='image')setTimeout(drawC,200);
+}
+
+/* ══════════════════════════════
+   PATTERNS DATA (200+ patterns)
+══════════════════════════════ */
+const PATS={
+  royal:[
+    n=>`꧁👑 ${n} 👑꧂`,n=>`꧁༒☬ ${n} ☬༒꧂`,n=>`꧁⚜️ ${n} ⚜️꧂`,
+    n=>`꧁༺ ${n} ༻꧂`,n=>`♛ ${n} ♛`,n=>`❝ ${n} ❞`,
+    n=>`꧁✦ ${n} ✦꧂`,n=>`꧁❖ ${n} ❖꧂`,n=>`꧁ঔৣ ${n} ঔৣ꧂`,
+    n=>`꧁•⊰ ${n} ⊱•꧂`,n=>`꧁🔱 ${n} 🔱꧂`,n=>`꧁⚔️ ${n} ⚔️꧂`,
+    n=>`꧁♔ ${n} ♔꧂`,n=>`꧁☸ ${n} ☸꧂`,n=>`꧁✤ ${n} ✤꧂`,
+  ],
+  stars:[
+    n=>`✨ ${n} ✨`,n=>`⭐ ${n} ⭐`,n=>`★彡 ${n} 彡★`,
+    n=>`✦✦ ${n} ✦✦`,n=>`🌟•°• ${n} •°•🌟`,n=>`゜゚*❀ ${n} ❀*゚゜`,
+    n=>`·͙*̩̩͙˚✩˚*̩̩͙·͙ ${n} ·͙*̩̩͙˚✩˚*̩̩͙·͙`,n=>`✧・゚ ${n} ゚・✧`,
+    n=>`⋆｡°✩ ${n} ✩°｡⋆`,n=>`⭑⭒ ${n} ⭒⭑`,n=>`꧁🌟 ${n} 🌟꧂`,
+    n=>`✩°｡⋆⸜ ${n} ⸝⋆｡°✩`,n=>`★·.·´¯\`·.·★ ${n} ★·.·´¯\`·.·★`,
+    n=>`·̩̩̥͙**•̩̩͙✩•̩̩͙*˚ ${n} ˚*•̩̩͙✩•̩̩͙*·̩̩̥͙`,
+  ],
+  flowers:[
+    n=>`🌸 ${n} 🌸`,n=>`🌺✿ ${n} ✿🌺`,n=>`❀ ${n} ❀`,
+    n=>`꧁🌹 ${n} 🌹꧂`,n=>`🌷•° ${n} °•🌷`,n=>`✾ ${n} ✾`,
+    n=>`🌼˚₊· ${n} ·₊˚🌼`,n=>`❁ ${n} ❁`,n=>`🌻 ${n} 🌻`,
+    n=>`✿◕‿◕✿ ${n} ✿◕‿◕✿`,n=>`🪷 ${n} 🪷`,n=>`🌱 ${n} 🌱`,
+    n=>`✽ ${n} ✽`,n=>`⚜🌸 ${n} 🌸⚜`,
+  ],
+  gems:[
+    n=>`💎 ${n} 💎`,n=>`💍✨ ${n} ✨💍`,n=>`◈ ${n} ◈`,
+    n=>`◇◆ ${n} ◆◇`,n=>`⟡ ${n} ⟡`,n=>`◉ ${n} ◉`,
+    n=>`꧁💎 ${n} 💎꧂`,n=>`❖ ${n} ❖`,n=>`✦ ${n} ✦`,
+    n=>`⬥ ${n} ⬥`,n=>`🔷 ${n} 🔷`,n=>`💠 ${n} 💠`,
+    n=>`🏅 ${n} 🏅`,n=>`👁️‍🗨️ ${n} 👁️‍🗨️`,
+  ],
+  mystic:[
+    n=>`⫸ ${n} ⫷`,n=>`▓▒░ ${n} ░▒▓`,n=>`【 ${n} 】`,
+    n=>`『 ${n} 』`,n=>`≪ ${n} ≫`,n=>`⟪ ${n} ⟫`,
+    n=>`꧁░▒▓ ${n} ▓▒░꧂`,n=>`〔 ${n} 〕`,n=>`⌈ ${n} ⌋`,
+    n=>`꧁🔮 ${n} 🔮꧂`,n=>`†${n}†`,n=>`꧁☠ ${n} ☠꧂`,
+    n=>`⌦ ${n} ⌫`,n=>`╬ ${n} ╬`,
+  ],
+  fire:[
+    n=>`🔥 ${n} 🔥`,n=>`⚡ ${n} ⚡`,n=>`💥 ${n} 💥`,
+    n=>`🔥⚡ ${n} ⚡🔥`,n=>`꧁🔥 ${n} 🔥꧂`,n=>`☄️ ${n} ☄️`,
+    n=>`🌋 ${n} 🌋`,n=>`⚔️ ${n} ⚔️`,n=>`🗡️ ${n} 🗡️`,
+    n=>`🔥💀 ${n} 💀🔥`,n=>`⚡🌪️ ${n} 🌪️⚡`,n=>`💢 ${n} 💢`,
+  ],
+  cute:[
+    n=>`🎀 ${n} 🎀`,n=>`♡ ${n} ♡`,n=>`˚✧₊ ${n} ₊✧˚`,
+    n=>`◕‿◕ ${n} ◕‿◕`,n=>`(*ˊᗜˋ*) ${n} (*ˊᗜˋ*)`,n=>`(っ◔◡◔)っ ${n}`,
+    n=>`✩°｡ ${n} ｡°✩`,n=>`🌈 ${n} 🌈`,n=>`🦄 ${n} 🦄`,
+    n=>`🎵 ${n} 🎵`,n=>`(⁀ᗢ⁀) ${n}`,n=>`( ˘͈ ᵕ ˘͈♡) ${n}`,
+  ],
+  modern:[
+    n=>`「 ${n} 」`,n=>`〖 ${n} 〗`,n=>`◤◢◤ ${n} ◤◢◤`,
+    n=>`▸▸ ${n} ◂◂`,n=>`⟫⟫ ${n} ⟪⟪`,n=>`╔══╗ ${n} ╗══╔`,
+    n=>`⇒ ${n} ⇐`,n=>`⟹ ${n} ⟸`,n=>`⫷ ${n} ⫸`,
+    n=>`【 ${n} 】`,n=>`⌈${n}⌋`,n=>`⎗ ${n} ⎗`,
+  ],
+  nature:[
+    n=>`🍃 ${n} 🍃`,n=>`🌿 ${n} 🌿`,n=>`🍀 ${n} 🍀`,
+    n=>`🌊 ${n} 🌊`,n=>`🦋 ${n} 🦋`,n=>`🌙 ${n} 🌙`,
+    n=>`⚘ ${n} ⚘`,n=>`🌴 ${n} 🌴`,n=>`❄️ ${n} ❄️`,
+    n=>`🌤️ ${n} 🌤️`,n=>`🍂 ${n} 🍂`,n=>`🌺 ${n} 🌺`,
+  ],
+  galaxy:[
+    n=>`🌌 ${n} 🌌`,n=>`🪐 ${n} 🪐`,n=>`🌠 ${n} 🌠`,
+    n=>`☀️ ${n} ☀️`,n=>`🌑 ${n} 🌑`,n=>`🌟💫 ${n} 💫🌟`,
+    n=>`⚛️ ${n} ⚛️`,n=>`🔭 ${n} 🔭`,n=>`🛸 ${n} 🛸`,
+    n=>`꧁🌠 ${n} 🌠꧂`,n=>`🌌✨ ${n} ✨🌌`,n=>`🌙⭐ ${n} ⭐🌙`,
+  ],
+  arabic:[
+    n=>`•:*¨༺ ${n} ༻¨*:•`,n=>`°·.¸.·° ${n} °·.¸.·°`,
+    n=>`꧁❦ ${n} ❦꧂`,n=>`⟣━━━ ${n} ━━━⟢`,
+    n=>`⊱⊰ ${n} ⊱⊰`,n=>`◉◎ ${n} ◎◉`,n=>`彡★ ${n} ★彡`,
+    n=>`╭━━━━╮ ${n} ╰━━━━╯`,n=>`•|❤| ${n} |❤|•`,
+    n=>`∆ ${n} ∆`,n=>`⊶⊷⊶ ${n} ⊶⊷⊶`,n=>`✞ ${n} ✞`,
+  ],
+};
+
+/* ══════════════════════════════
+   STATE
+══════════════════════════════ */
+let selCat='all',selColor='#FFD700',favs=JSON.parse(localStorage.getItem('zk3_f')||'[]'),shareText='',selTmpl='gold_black';
+let storeCat='all',storeQuery='';
+let cmp1Cat='royal',cmp2Cat='stars',cmp1Idx=0,cmp2Idx=0;
+
+/* ══ LIVE PREVIEW ══ */
+function onType(){
+  const n=document.getElementById('nameIn').value.trim()||'اسمك';
+  const lt=document.getElementById('liveText');
+  lt.style.opacity='.3';
+  setTimeout(()=>{
+    const cat=selCat==='all'?Object.keys(PATS)[Math.floor(Date.now()/2000)%Object.keys(PATS).length]:selCat;
+    const arr=PATS[cat]||PATS.stars;
+    lt.textContent=arr[Math.floor(Date.now()/2000)%arr.length](n);
+    lt.style.color=selColor==='rainbow'?`hsl(${(Date.now()/40)%360},80%,65%)`:selColor;
+    lt.style.opacity='1';
+  },100);
+}
+setInterval(()=>{const n=document.getElementById('nameIn').value.trim();if(n)onType();},2000);
+
+/* ══ CHIPS ══ */
+document.getElementById('catChips').addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(!c)return;
+  document.querySelectorAll('#catChips .chip').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on');selCat=c.dataset.c;onType();
+});
+document.getElementById('storeChips').addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(!c)return;
+  document.querySelectorAll('#storeChips .chip').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on');storeCat=c.dataset.c;renderStore();
+});
+
+/* ══ COLOR ══ */
+function pickColor(el){
+  document.querySelectorAll('.cdot').forEach(d=>d.classList.remove('on'));
+  el.classList.add('on');selColor=el.dataset.col;
+  document.getElementById('liveText').style.color=selColor==='rainbow'?'var(--g1)':selColor;
+}
+function custColor(el){document.querySelectorAll('.cdot').forEach(d=>d.classList.remove('on'));selColor=el.value;document.getElementById('liveText').style.color=selColor;}
+
+/* ══ GENERATE ══ */
+function generate(){
+  const name=document.getElementById('nameIn').value.trim();
+  if(!name){shake(document.getElementById('nameIn'));return;}
+  let fns=[];
+  if(selCat==='all') Object.values(PATS).forEach(a=>fns.push(...a));
+  else fns=[...(PATS[selCat]||[])];
+  fns=fns.sort(()=>Math.random()-.5);
+  const grid=document.getElementById('resGrid');
+  document.getElementById('resArea').style.display='block';
+  document.getElementById('rCount').textContent=fns.length+' زخرفة';
+  grid.innerHTML='';
+  fns.forEach((fn,i)=>{
+    const t=fn(name);
+    const isFav=favs.some(f=>f.text===t);
+    const col=selColor==='rainbow'?`hsl(${(i*28)%360},75%,65%)`:selColor;
+    const card=document.createElement('div');
+    card.className='rcard';card.style.animationDelay=`${i*.03}s`;
+    card.innerHTML=`
+      <div class="rcard-txt" style="color:${col}">${t}</div>
+      <div class="rcard-acts">
+        <button class="act act-save${isFav?' sv':''}" onclick="toggleFav(this,'${esc(t)}')">
+          <svg viewBox="0 0 24 24" fill="${isFav?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          حفظ
+        </button>
+        <button class="act act-copy" onclick="doCopy('${esc(t)}',event)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          نسخ
+        </button>
+        <button class="act act-share" onclick="openModal('${esc(t)}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          مشاركة
+        </button>
+      </div>`;
+    grid.appendChild(card);
+  });
+  document.getElementById('resArea').scrollIntoView({behavior:'smooth'});
+}
+
+function shake(el){el.style.borderColor='#f87171';el.style.animation='none';setTimeout(()=>{el.style.borderColor='';},1500);toast('⚠️ أدخل اسمك أولاً!');}
+function esc(t){return t.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;')}
+
+/* ══ STORE ══ */
+function storeSearch(){storeQuery=document.getElementById('storeSearch').value.trim();renderStore()}
+function renderStore(){
+  const name=document.getElementById('storeSearch').value.trim()||'اسمك';
+  let fns=[];
+  if(storeCat==='all') Object.values(PATS).forEach(a=>fns.push(...a));
+  else fns=[...(PATS[storeCat]||[])];
+  const grid=document.getElementById('storeGrid');
+  grid.innerHTML='';
+  fns.forEach((fn,i)=>{
+    const t=fn(name);
+    const isFav=favs.some(f=>f.text===t);
+    const card=document.createElement('div');
+    card.className='rcard';card.style.animationDelay=`${i*.02}s`;
+    card.innerHTML=`
+      <div class="rcard-txt" style="color:#FFD700">${t}</div>
+      <div class="rcard-acts">
+        <button class="act act-save${isFav?' sv':''}" onclick="toggleFav(this,'${esc(t)}')">
+          <svg viewBox="0 0 24 24" fill="${isFav?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>حفظ</button>
+        <button class="act act-copy" onclick="doCopy('${esc(t)}',event)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>نسخ</button>
+        <button class="act act-share" onclick="openModal('${esc(t)}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>مشاركة</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+/* ══ COMPARE ══ */
+function initCompare(){
+  const cats=Object.keys(PATS);
+  const make=(id,sel)=>{
+    const w=document.getElementById(id);w.innerHTML='';
+    cats.forEach(c=>{
+      const b=document.createElement('button');
+      b.className='chip n'+(c===sel?' on':'');b.dataset.c=c;
+      b.textContent={royal:'👑 ملكي',stars:'⭐ نجوم',flowers:'🌸 زهور',gems:'💎 جواهر',mystic:'🔮 غامض',fire:'🔥 ناري',cute:'🎀 لطيف',modern:'✒️ عصري',nature:'🍃 طبيعي',galaxy:'🌌 مجرة',arabic:'☬ كلاسيكي'}[c]||c;
+      b.onclick=()=>{document.querySelectorAll('#'+id+' .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(id==='cmp1Chips')cmp1Cat=c;else cmp2Cat=c;loadCompare();};
+      w.appendChild(b);
+    });
+  };
+  make('cmp1Chips',cmp1Cat);make('cmp2Chips',cmp2Cat);
+  loadCompare();
+}
+function loadCompare(){
+  const name=document.getElementById('cmpName').value.trim()||'اسمك';
+  const a1=PATS[cmp1Cat]||PATS.stars;
+  const a2=PATS[cmp2Cat]||PATS.royal;
+  document.getElementById('cmpBox1').textContent=a1[cmp1Idx%a1.length](name);
+  document.getElementById('cmpBox1').classList.add('has');
+  document.getElementById('cmpBox2').textContent=a2[cmp2Idx%a2.length](name);
+  document.getElementById('cmpBox2').classList.add('has');
+}
+function shuffleCmp(){cmp1Idx=Math.floor(Math.random()*20);cmp2Idx=Math.floor(Math.random()*20);loadCompare();}
+function saveCmp(n){
+  const t=document.getElementById('cmpBox'+n).textContent;
+  favs.push({text:t,date:Date.now()});
+  localStorage.setItem('zk3_f',JSON.stringify(favs));
+  toast('❤️ تم الحفظ!');confetti(document.getElementById('cmpBox'+n));
+}
+
+/* ══ FAVORITES ══ */
+function toggleFav(btn,text){
+  const idx=favs.findIndex(f=>f.text===text);
+  if(idx>-1){favs.splice(idx,1);btn.classList.remove('sv');btn.querySelector('svg').setAttribute('fill','none');toast('🗑️ حُذف');}
+  else{favs.push({text,date:Date.now()});btn.classList.add('sv');btn.querySelector('svg').setAttribute('fill','currentColor');toast('❤️ حُفظ!');confetti(btn);}
+  localStorage.setItem('zk3_f',JSON.stringify(favs));
+}
+function renderFavs(){
+  const w=document.getElementById('favsWrap');
+  if(!favs.length){w.innerHTML=`<div class="fav-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg><p>لا توجد زخارف محفوظة</p></div>`;return;}
+  w.innerHTML='<div class="rgrid">'+favs.map((f,i)=>`<div class="rcard" style="animation:pop .3s ease both;animation-delay:${i*.04}s"><div class="rcard-txt" style="color:#FFD700">${f.text}</div><div class="rcard-acts"><button class="act act-copy" onclick="doCopy('${esc(f.text)}',event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>نسخ</button><button class="act act-share" onclick="openModal('${esc(f.text)}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>مشاركة</button><button class="act act-del" onclick="delFav(${i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/></svg>حذف</button></div></div>`).join('')+'</div>';
+}
+function delFav(i){favs.splice(i,1);localStorage.setItem('zk3_f',JSON.stringify(favs));renderFavs();toast('🗑️ تم الحذف');}
+function clearFavs(){if(!favs.length)return;favs=[];localStorage.setItem('zk3_f','[]');renderFavs();toast('🗑️ تم مسح المفضلة');}
+
+/* ══ MANUAL ══ */
+const SYMS={
+  stars:['✨','⭐','★','☆','✦','✧','✩','✫','✬','✭','✮','✯','✰','🌟','💫','⚡','🌠','✴','❋','✺'],
+  flowers:['🌸','🌺','🌹','🌼','🌻','💐','❀','✿','⚘','✾','❁','🌷','🍀','🌿','🍃','🪷','🌱','✽'],
+  arrows:['➤','➜','➡','⟹','⇒','→','↠','⟶','➝','⟫','»','›','►','▸','⫸','⟩','❯','➔','➞','⤷'],
+  brackets:['꧁','꧂','❰','❱','《','》','〈','〉','⟨','⟩','【','】','〖','〗','「','」','『','』','⌈','⌋','⟦','⟧'],
+  shapes:['◆','◇','◈','◉','●','○','▲','△','▼','▽','◤','◢','■','□','◪','⬡','⎔','⊕','⊗','⟐','⊞'],
+  hearts:['♥','♡','❤','💕','💖','💗','💘','💝','💞','💓','❣','🖤','💔','🤍','💛','💜','🧡','💚'],
+  arabic:['꧁','꧂','༒','☬','ঔৣ','༺','༻','⚜','♛','♜','✞','†','⊱','⊰','❦','❧','彡','ツ','シ','ッ'],
+  emoji:['🔥','💎','👑','🔮','⚔','🗡','🔱','🛡','🦋','🌊','🌙','☄','💫','⚡','🌈','🏆','💯','🎯','🎪'],
+  lines:['═','║','╔','╗','╚','╝','╠','╣','╦','╩','╬','━','┃','┌','┐','└','┘','├','┤','┬','┴','┼','▬'],
+  dots:['·','•','◦','‣','⁃','∙','⋅','⊙','⊚','⊛','◉','◎','⌖','✦','✧','⁕','※','⁎','⁑','❃','❊'],
+};
+function renderSyms(g){document.getElementById('symPalette').innerHTML=(SYMS[g]||[]).map(s=>`<button class="sym" onclick="insSym('${s}')">${s}</button>`).join('')}
+renderSyms('stars');
+document.getElementById('symCats').addEventListener('click',e=>{
+  const b=e.target.closest('.scat');if(!b)return;
+  document.querySelectorAll('.scat').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderSyms(b.dataset.g);
+});
+function insSym(s){const ed=document.getElementById('meditor');const st=ed.selectionStart;ed.value=ed.value.substring(0,st)+s+ed.value.substring(ed.selectionEnd);ed.selectionStart=ed.selectionEnd=st+s.length;ed.focus();updateManualPreview();}
+function updateManualPreview(){document.getElementById('manualPreview').textContent=document.getElementById('meditor').value||'معاينة الزخرفة';}
+function mClear(){document.getElementById('meditor').value='';updateManualPreview();}
+function mCopy(){doCopy(document.getElementById('meditor').value,null);}
+function mSave(){const t=document.getElementById('meditor').value.trim();if(!t){toast('⚠️ المحرر فارغ!');return;}favs.push({text:t,date:Date.now()});localStorage.setItem('zk3_f',JSON.stringify(favs));toast('❤️ تم الحفظ!');}
+function mShare(){const t=document.getElementById('meditor').value.trim();if(!t){toast('⚠️ المحرر فارغ!');return;}openModal(t);}
+
+/* ══ IMAGE ══ */
+const TMPLS={
+  gold_black:{bg:['#060210','#140830'],ring:'#FFD700',text:'#FFF0A0',label:'🌑 ذهبي'},
+  neon_dark: {bg:['#000815','#001830'],ring:'#00F5FF',text:'#E0FFFF',label:'💠 نيون'},
+  royal:     {bg:['#020818','#0A1550'],ring:'#60A5FA',text:'#DBEAFE',label:'👑 ملكي'},
+  rose:      {bg:['#15050F','#3D0B24'],ring:'#F9A8D4',text:'#FCE7F3',label:'🌸 وردي'},
+  emerald:   {bg:['#011810','#054830'],ring:'#6EE7B7',text:'#D1FAE5',label:'💚 زمرد'},
+  galaxy:    {bg:['#030318','#180A38'],ring:'#C084FC',text:'#EDE9FE',label:'🌌 مجرة'},
+  sunset:    {bg:['#180304','#3D0A0A'],ring:'#FB923C',text:'#FED7AA',label:'🌅 غروب'},
+  ice:       {bg:['#020B18','#062040'],ring:'#BAE6FD',text:'#E0F2FE',label:'❄️ جليد'},
+};
+const tmplRow=document.getElementById('tmplRow');
+Object.entries(TMPLS).forEach(([k,v])=>{
+  const d=document.createElement('div');
+  d.className='tmpl-th'+(k==='gold_black'?' on':'');
+  d.style.background=`linear-gradient(135deg,${v.bg[0]},${v.bg[1]})`;
+  d.style.borderColor=v.ring;d.title=v.label;
+  d.textContent=v.label.split(' ')[0];
+  d.onclick=function(){document.querySelectorAll('.tmpl-th').forEach(t=>t.classList.remove('on'));this.classList.add('on');selTmpl=k;drawC();};
+  tmplRow.appendChild(d);
+});
+
+function h2rgb(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function clipS(ctx,shape,W,H){
+  ctx.beginPath();
+  if(shape==='circle')ctx.arc(W/2,H/2,W/2-3,0,Math.PI*2);
+  else if(shape==='rounded'){RR(ctx,4,4,W-8,H-8,44)}
+  else if(shape==='diamond'){ctx.moveTo(W/2,4);ctx.lineTo(W-4,H/2);ctx.lineTo(W/2,H-4);ctx.lineTo(4,H/2);ctx.closePath()}
+  else if(shape==='hexagon'){for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/6;i===0?ctx.moveTo(W/2+W*.46*Math.cos(a),H/2+H*.46*Math.sin(a)):ctx.lineTo(W/2+W*.46*Math.cos(a),H/2+H*.46*Math.sin(a))}ctx.closePath()}
+  else ctx.rect(4,4,W-8,H-8);
+}
+function RR(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath()}
+
+function drawC(){
+  const canvas=document.getElementById('imgC');
+  const ctx=canvas.getContext('2d');
+  const name=document.getElementById('imgName')?.value.trim()||'اسمك';
+  const font=document.getElementById('imgFont')?.value||"'Amiri',serif";
+  const shape=document.getElementById('imgShape')?.value||'circle';
+  const bord=document.getElementById('imgBorder')?.value||'glow';
+  const tmpl=TMPLS[selTmpl]||TMPLS.gold_black;
+  const W=420,H=420;
+  ctx.clearRect(0,0,W,H);
+  ctx.save();clipS(ctx,shape,W,H);ctx.clip();
+  const bg=ctx.createRadialGradient(W/2,H*.4,0,W/2,H*.7,W*.8);
+  bg.addColorStop(0,tmpl.bg[1]);bg.addColorStop(1,tmpl.bg[0]);
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  for(let i=0;i<100;i++){ctx.beginPath();ctx.arc(Math.random()*W,Math.random()*H,Math.random()*1.3+.2,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${Math.random()*.4})`;ctx.fill();}
+  const[r,g,b]=h2rgb(tmpl.ring);
+  for(let ri=0;ri<4;ri++){ctx.beginPath();ctx.arc(W/2,H/2,95+ri*28,0,Math.PI*2);ctx.strokeStyle=`rgba(${r},${g},${b},${.12-ri*.025})`;ctx.lineWidth=1;ctx.stroke();}
+  const cg=ctx.createRadialGradient(W/2,H/2,20,W/2,H/2,180);
+  cg.addColorStop(0,`rgba(${r},${g},${b},.2)`);cg.addColorStop(1,'transparent');
+  ctx.fillStyle=cg;ctx.fillRect(0,0,W,H);
+  ctx.textAlign='center';
+  ctx.font="18px serif";ctx.fillStyle=`rgba(${r},${g},${b},.6)`;
+  ctx.fillText('✦  ✦  ✦',W/2,56);ctx.fillText('✦  ✦  ✦',W/2,H-36);
+  const fs=name.length>9?54:name.length>6?66:78;
+  ctx.font=`bold ${fs}px ${font}`;
+  ctx.fillStyle=tmpl.text;
+  ctx.shadowColor=`rgba(${r},${g},${b},.95)`;ctx.shadowBlur=30;
+  ctx.fillText(name,W/2,H/2+fs*.3);
+  ctx.shadowBlur=0;
+  ctx.font=`bold 14px 'Cairo',sans-serif`;ctx.fillStyle=`rgba(${r},${g},${b},.5)`;
+  ctx.fillText('꧁ ✦ ꧂',W/2,H/2-70);ctx.fillText('꧁ ✦ ꧂',W/2,H/2+85);
+  ctx.restore();
+  // border
+  clipS(ctx,shape,W,H);
+  if(bord==='rainbow'){
+    const rg=ctx.createLinearGradient(0,0,W,H);
+    ['#FFD700','#00F5FF','#FF6B6B','#C084FC','#4ADE80'].forEach((c,i)=>rg.addColorStop(i/4,c));
+    ctx.strokeStyle=rg;ctx.lineWidth=4;ctx.shadowBlur=15;ctx.shadowColor=tmpl.ring;ctx.stroke();ctx.shadowBlur=0;
+  } else if(bord==='glow'){
+    ctx.strokeStyle=tmpl.ring;ctx.lineWidth=3;ctx.shadowColor=`rgba(${r},${g},${b},1)`;ctx.shadowBlur=25;ctx.stroke();ctx.shadowBlur=0;
+  } else if(bord==='double'){
+    ctx.strokeStyle=tmpl.ring;ctx.lineWidth=2;ctx.stroke();ctx.strokeStyle=`rgba(${r},${g},${b},.3)`;ctx.lineWidth=8;ctx.stroke();
+  } else {
+    ctx.setLineDash([8,6]);ctx.strokeStyle=tmpl.ring;ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);
+  }
+}
+function dlC(){
+  const name=document.getElementById('imgName')?.value.trim()||'اسم';
+  drawC();
+  setTimeout(()=>{
+    const canvas=document.getElementById('imgC');
+    canvas.toBlob(blob=>{
+      if(!blob){toast('❌ حدث خطأ، حاول مجدداً');return;}
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;a.download=`زخرفة-${name}.png`;
+      document.body.appendChild(a);a.click();
+      document.body.removeChild(a);
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      toast('✅ تم تحميل الصورة!');
+    },'image/png');
+  },150);
+}
+function saveCFav(){const name=document.getElementById('imgName')?.value.trim()||'اسم';favs.push({text:`🖼️ صورة: ${name}`,date:Date.now()});localStorage.setItem('zk3_f',JSON.stringify(favs));toast('❤️ تم الحفظ!')}
+
+/* ══ SHARE ══ */
+function openModal(t){shareText=t;document.getElementById('mtext').textContent=t;document.getElementById('shareModal').classList.add('on')}
+function closeModal(){document.getElementById('shareModal').classList.remove('on')}
+function doWa(){window.open('https://wa.me/?text='+encodeURIComponent(shareText),'_blank')}
+function doTg(){window.open('https://t.me/share/url?url='+encodeURIComponent(shareText),'_blank')}
+function doCP(){doCopy(shareText,null);closeModal()}
+document.getElementById('shareModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal()});
+
+/* ══ COPY ══ */
+function doCopy(t,ev){
+  let finalText=t;
+  if(copyFmt==='lines')finalText=t+'\n'+t;
+  else if(copyFmt==='hash')finalText=t+' #'+( document.getElementById('nameIn')?.value.trim()||'اسمك');
+  navigator.clipboard.writeText(finalText).catch(()=>{const ta=document.createElement('textarea');ta.value=finalText;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta)});
+  toast('✅ '+(currentLang==='ar'?'تم النسخ!':'Copied!'));
+  if(settings.sound)playClick();
+  if(ev&&settings.anim){
+    confetti(ev.currentTarget);
+    const btn=ev.currentTarget;
+    btn.classList.add('flashing');
+    setTimeout(()=>btn.classList.remove('flashing'),300);
+  }
+}
+
+/* ══ TOAST ══ */
+let tt;
+function toast(msg){const el=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2300)}
+
+/* ══ CONFETTI ══ */
+function confetti(el){
+  if(!settings.anim)return;
+  const r=el.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const cols=['#FFD700','#00F5FF','#FF6B6B','#C084FC','#4ADE80','#FB923C'];
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');p.className='cp';
+    const sz=Math.random()*8+4;
+    p.style.cssText=`left:${cx+Math.random()*100-50}px;top:${cy}px;width:${sz}px;height:${sz}px;background:${cols[Math.floor(Math.random()*cols.length)]};border-radius:${Math.random()>.5?'50%':'2px'};animation-delay:${Math.random()*.3}s;animation-duration:${.8+Math.random()*.7}s`;
+    document.body.appendChild(p);setTimeout(()=>p.remove(),1600);
+  }
+}
+
+/* ══ KEYBOARD ══ */
+document.getElementById('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')generate()});
+document.getElementById('storeSearch').addEventListener('keydown',e=>{if(e.key==='Enter')renderStore()});
+
+/* ══ MOUSE RIPPLE TRACKING ══ */
+document.addEventListener('mousemove',e=>{
+  document.querySelectorAll('.btn,.btn-main,.rcard').forEach(el=>{
+    const r=el.getBoundingClientRect();
+    el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+
+/* ══════════════════════════════
+   i18n — TRANSLATION SYSTEM
+══════════════════════════════ */
+const STRINGS={
+  ar:{
+    nav_decorate:'زخرفة', nav_store:'متجر', nav_compare:'مقارنة',
+    nav_manual:'يدوي', nav_image:'صورة', nav_favs:'مفضلة', nav_settings:'إعدادات',
+    splash_badge:'النسخة الاحترافية الكاملة',
+    splash_title:'زخرفة الأسماء',
+    splash_sub:'حوّل اسمك إلى تحفة فنية لا تُنسى',
+    splash_btn1:'ابدأ الزخرفة الآن', splash_btn2:'متجر الزخارف',
+    stat1:'زخرفة', stat2:'فئة', stat3:'قوالب صور', stat4:'إمكانيات',
+    scroll_hint:'اكتشف',
+    // Settings labels
+    sl_lang:'اللغة', st_lang:'تغيير اللغة', sd_lang:'اختر لغة الواجهة',
+    sl_theme:'اللون', st_theme:'لون الواجهة', sd_theme:'اختر لون أساسي للموقع',
+    sl_font:'الخط', st_font:'حجم الزخارف', sd_font:'تحكم في حجم نص الزخارف',
+    sl_count:'النتائج', st_count:'عدد النتائج', sd_count:'كم زخرفة تظهر عند الضغط على زخرف',
+    sl_anim:'المؤثرات', st_anim:'الأنيميشن والكونفيتي', sd_anim:'تشغيل أو إيقاف تأثيرات الحفظ والنسخ',
+    sl_anim_on:'مفعّل',
+    sl_bg:'الخلفية', st_bg:'خلفية النجوم المتحركة', sd_bg:'تشغيل أو إيقاف الخلفية الكونية',
+    sl_bg_on:'مفعّلة',
+    sl_copy:'النسخ', st_copy:'تنسيق النسخ', sd_copy:'كيف تُنسخ الزخرفة عند الضغط على نسخ',
+    sl_sound:'الصوت', st_sound:'صوت النقر', sd_sound:'صوت خفيف عند النسخ والحفظ',
+    sl_sound_off:'موقف',
+    ct_all:'الكل', cf_plain:'نص',
+    about_ver:'النسخة 3.0 — صُنع بالذوق والإتقان ✦',
+    reset_lbl:'إعادة ضبط جميع الإعدادات',
+    settings_title:'⚙️ الإعدادات', settings_sub:'خصّص تجربتك في deName',
+    dir:'rtl', fontFamily:"'Cairo',sans-serif"
+  },
+  en:{
+    nav_decorate:'Decorate', nav_store:'Store', nav_compare:'Compare',
+    nav_manual:'Manual', nav_image:'Image', nav_favs:'Favorites', nav_settings:'Settings',
+    splash_badge:'Full Professional Edition',
+    splash_title:'Name Decorator',
+    splash_sub:'Transform your name into an unforgettable work of art',
+    splash_btn1:'Start Decorating', splash_btn2:'Decoration Store',
+    stat1:'Decorations', stat2:'Categories', stat3:'Image Templates', stat4:'Possibilities',
+    scroll_hint:'Explore',
+    sl_lang:'Language', st_lang:'Change Language', sd_lang:'Choose interface language',
+    sl_theme:'Theme', st_theme:'Interface Color', sd_theme:'Choose a primary accent color',
+    sl_font:'Font', st_font:'Decoration Size', sd_font:'Control the size of decoration text',
+    sl_count:'Results', st_count:'Result Count', sd_count:'How many decorations appear when you generate',
+    sl_anim:'Effects', st_anim:'Animations & Confetti', sd_anim:'Toggle save/copy visual effects',
+    sl_anim_on:'Enabled',
+    sl_bg:'Background', st_bg:'Animated Star Background', sd_bg:'Toggle the cosmic background animation',
+    sl_bg_on:'Enabled',
+    sl_copy:'Copy', st_copy:'Copy Format', sd_copy:'How the decoration is copied when you click copy',
+    sl_sound:'Sound', st_sound:'Click Sound', sd_sound:'Subtle sound on copy and save',
+    sl_sound_off:'Off',
+    ct_all:'All', cf_plain:'Plain',
+    about_ver:'Version 3.0 — Crafted with taste & precision ✦',
+    reset_lbl:'Reset All Settings',
+    settings_title:'⚙️ Settings', settings_sub:'Customize your deName experience',
+    dir:'ltr', fontFamily:"'Cairo',sans-serif"
+  }
+};
+
+let currentLang = localStorage.getItem('dn_lang')||'ar';
+
+function applyLang(lang){
+  currentLang=lang;
+  localStorage.setItem('dn_lang',lang);
+  const S=STRINGS[lang];
+  // direction
+  document.documentElement.lang=lang;
+  document.documentElement.dir=S.dir;
+  document.body.style.direction=S.dir;
+  // all data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.dataset.i18n;
+    if(S[k])el.textContent=S[k];
+  });
+  // settings page specific IDs
+  const ids={
+    'st-title':'settings_title','st-sub':'settings_sub',
+    'sl-lang':'sl_lang','st-lang':'st_lang','sd-lang':'sd_lang',
+    'sl-theme':'sl_theme','st-theme':'st_theme','sd-theme':'sd_theme',
+    'sl-font':'sl_font','st-font':'st_font','sd-font':'sd_font',
+    'sl-count':'sl_count','st-count':'st_count','sd-count':'sd_count',
+    'sl-anim':'sl_anim','st-anim':'st_anim','sd-anim':'sd_anim',
+    'sl-anim-on':'sl_anim_on','sl-bg':'sl_bg','st-bg':'st_bg','sd-bg':'sd_bg',
+    'sl-bg-on':'sl_bg_on','sl-copy':'sl_copy','st-copy':'st_copy','sd-copy':'sd_copy',
+    'sl-sound':'sl_sound','st-sound':'st_sound','sd-sound':'sd_sound','sl-sound-off':'sl_sound_off',
+    'ct-all':'ct_all','cf-plain':'cf_plain','about-ver':'about_ver','reset-lbl':'reset_lbl',
+  };
+  Object.entries(ids).forEach(([id,key])=>{
+    const el=document.getElementById(id);
+    if(el&&S[key])el.textContent=S[key];
+  });
+  // active lang buttons
+  document.getElementById('lb-ar').classList.toggle('on',lang==='ar');
+  document.getElementById('lb-en').classList.toggle('on',lang==='en');
+  // placeholder
+  document.getElementById('nameIn').placeholder=lang==='ar'?'أدخل اسمك هنا...':'Enter your name here...';
+  document.getElementById('storeSearch').placeholder=lang==='ar'?'ابحث باسمك...':'Search by name...';
+  toast(lang==='ar'?'🌐 تم التغيير للعربية':'🌐 Switched to English');
+}
+
+function setLang(l){applyLang(l)}
+
+/* ══ THEME ══ */
+const THEMES={
+  gold:{g1:'#FFD700',g2:'#FFA500',n1:'#00F5FF'},
+  neon:{g1:'#00F5FF',g2:'#0080FF',n1:'#FFD700'},
+  purple:{g1:'#C084FC',g2:'#8B5CF6',n1:'#F472B6'},
+  rose:{g1:'#F9A8D4',g2:'#EC4899',n1:'#FBB6CE'},
+  green:{g1:'#6EE7B7',g2:'#10B981',n1:'#34D399'},
+  fire:{g1:'#FB923C',g2:'#EF4444',n1:'#FCD34D'},
+};
+let currentTheme=localStorage.getItem('dn_theme')||'gold';
+function applyTheme(t){
+  currentTheme=t;localStorage.setItem('dn_theme',t);
+  const th=THEMES[t]||THEMES.gold;
+  const root=document.documentElement;
+  root.style.setProperty('--g1',th.g1);
+  root.style.setProperty('--g2',th.g2);
+  root.style.setProperty('--n1',th.n1);
+  root.style.setProperty('--bdr',`rgba(${hexToRgb(th.g1)},.2)`);
+  root.style.setProperty('--bdr2',`rgba(${hexToRgb(th.n1)},.2)`);
+}
+function hexToRgb(h){
+  const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);
+  return`${r},${g},${b}`;
+}
+function setTheme(el){
+  document.querySelectorAll('.theme-dot').forEach(d=>d.classList.remove('on'));
+  el.classList.add('on');applyTheme(el.dataset.t);
+  toast(currentLang==='ar'?'🎨 تم تغيير اللون':'🎨 Theme changed');
+}
+
+/* ══ FONT SIZE ══ */
+let currentFontScale=parseInt(localStorage.getItem('dn_fscale')||'100');
+function setFontSize(v){
+  currentFontScale=parseInt(v);
+  localStorage.setItem('dn_fscale',v);
+  document.getElementById('fontVal').textContent=v+'%';
+  document.querySelectorAll('.rcard-txt,.live-box').forEach(el=>{
+    el.style.fontSize=(currentFontScale/100)+'em';
+  });
+  // update slider gradient
+  const sl=document.getElementById('fontSlider');
+  const pct=((v-80)/(130-80)*100).toFixed(1);
+  sl.style.background=`linear-gradient(to right,var(--g1) ${pct}%,rgba(255,255,255,.12) ${pct}%)`;
+}
+
+/* ══ RESULT COUNT ══ */
+let maxResults='all';
+function setCount(btn){
+  document.querySelectorAll('.count-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  maxResults=btn.dataset.n;
+  localStorage.setItem('dn_count',maxResults);
+  toast(currentLang==='ar'?`📊 عدد النتائج: ${btn.textContent}`:`📊 Results: ${btn.textContent}`);
+}
+
+/* ══ COPY FORMAT ══ */
+let copyFmt='plain';
+function setCopyFmt(btn){
+  document.querySelectorAll('[data-f]').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');copyFmt=btn.dataset.f;
+  localStorage.setItem('dn_copyfmt',copyFmt);
+}
+
+/* ══ TOGGLE SETTINGS ══ */
+let settings={anim:true,bg:true,sound:false};
+function setSetting(k,v){
+  settings[k]=v;
+  localStorage.setItem('dn_'+k,v?'1':'0');
+  if(k==='bg'){document.getElementById('bgc').style.display=v?'block':'none';}
+  if(k==='sound'&&v) playClick();
+  const msgs={
+    ar:{anim:v?'✨ الكونفيتي مفعّل':'✨ الكونفيتي موقف',bg:v?'🌌 الخلفية مفعّلة':'🌌 الخلفية موقفة',sound:v?'🔊 الصوت مفعّل':'🔇 الصوت موقف'},
+    en:{anim:v?'✨ Confetti enabled':'✨ Confetti disabled',bg:v?'🌌 Background enabled':'🌌 Background disabled',sound:v?'🔊 Sound enabled':'🔇 Sound disabled'},
+  };
+  toast(msgs[currentLang][k]);
+}
+
+/* ══ CLICK SOUND ══ */
+function playClick(){
+  try{
+    const ac=new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.connect(g);g.connect(ac.destination);
+    o.frequency.value=880;g.gain.value=.08;
+    o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.12);
+    o.stop(ac.currentTime+.12);
+  }catch(e){}
+}
+
+/* ══ RESET ALL ══ */
+function resetAll(){
+  if(!confirm(currentLang==='ar'?'هل تريد إعادة ضبط كل الإعدادات؟':'Reset all settings?'))return;
+  localStorage.removeItem('dn_lang');localStorage.removeItem('dn_theme');
+  localStorage.removeItem('dn_fscale');localStorage.removeItem('dn_count');
+  localStorage.removeItem('dn_copyfmt');localStorage.removeItem('dn_anim');
+  localStorage.removeItem('dn_bg');localStorage.removeItem('dn_sound');
+  location.reload();
+}
+
+/* ══ LOAD SAVED SETTINGS ══ */
+(function loadSettings(){
+  // theme
+  applyTheme(currentTheme);
+  const tDot=document.querySelector(`.theme-dot[data-t="${currentTheme}"]`);
+  if(tDot){document.querySelectorAll('.theme-dot').forEach(d=>d.classList.remove('on'));tDot.classList.add('on');}
+  // font
+  const savedFs=parseInt(localStorage.getItem('dn_fscale')||'100');
+  document.getElementById('fontSlider').value=savedFs;
+  setFontSize(savedFs);
+  // count
+  const savedCount=localStorage.getItem('dn_count')||'all';
+  maxResults=savedCount;
+  document.querySelectorAll('.count-btn').forEach(b=>{
+    b.classList.toggle('on',b.dataset.n===savedCount);
+  });
+  // copy fmt
+  copyFmt=localStorage.getItem('dn_copyfmt')||'plain';
+  document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===copyFmt));
+  // toggles
+  const sv=(k,def)=>localStorage.getItem('dn_'+k)===null?def:localStorage.getItem('dn_'+k)==='1';
+  settings.anim=sv('anim',true);settings.bg=sv('bg',true);settings.sound=sv('sound',false);
+  document.getElementById('togAnim').checked=settings.anim;
+  document.getElementById('togBg').checked=settings.bg;
+  document.getElementById('togSound').checked=settings.sound;
+  if(!settings.bg)document.getElementById('bgc').style.display='none';
+  // lang
+  applyLang(currentLang);
+})();
+</script>
+</body>
+</html>
